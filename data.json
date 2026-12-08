@@ -1,6 +1,267 @@
 {
-  "exportedAt": "2026-12-08T18:18:55.400Z",
-  "players": [],
-  "matches": [],
-  "tournament": null
+  "league": "1v1 Runners League",
+  "exportedAt": "2026-12-08T20:22:41.953Z",
+  "players": [
+    {
+      "id": "r_1796761218617_m56h",
+      "name": "TEST-1",
+      "elo": 1143,
+      "wins": 1,
+      "losses": 5
+    },
+    {
+      "id": "r_1796761221409_l27b",
+      "name": "TEST-2",
+      "elo": 1185,
+      "wins": 2,
+      "losses": 3
+    },
+    {
+      "id": "r_1796761235689_025b",
+      "name": "TEST-3",
+      "elo": 1198,
+      "wins": 1,
+      "losses": 1
+    },
+    {
+      "id": "r_1796761238217_dkd4",
+      "name": "TEST-4",
+      "elo": 1213,
+      "wins": 2,
+      "losses": 1
+    },
+    {
+      "id": "r_1796761241345_33q5",
+      "name": "TEST-5",
+      "elo": 1217,
+      "wins": 2,
+      "losses": 1
+    },
+    {
+      "id": "r_1796761243313_9je5",
+      "name": "TEST-6",
+      "elo": 1179,
+      "wins": 2,
+      "losses": 3
+    },
+    {
+      "id": "r_1796761326905_as68",
+      "name": "TEST-7",
+      "elo": 1218,
+      "wins": 2,
+      "losses": 1
+    },
+    {
+      "id": "r_1796761330209_mq4a",
+      "name": "TEST-8",
+      "elo": 1247,
+      "wins": 3,
+      "losses": 0
+    }
+  ],
+  "matches": [
+    {
+      "id": "m_1796761337419",
+      "winnerId": "r_1796761330209_mq4a",
+      "winnerName": "TEST-8",
+      "loserId": "r_1796761326905_as68",
+      "loserName": "TEST-7",
+      "delta": 16,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:17 PM"
+    },
+    {
+      "id": "m_1796761336906",
+      "winnerId": "r_1796761326905_as68",
+      "winnerName": "TEST-7",
+      "loserId": "r_1796761241345_33q5",
+      "loserName": "TEST-5",
+      "delta": 17,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:16 PM"
+    },
+    {
+      "id": "m_1796761336574",
+      "winnerId": "r_1796761330209_mq4a",
+      "winnerName": "TEST-8",
+      "loserId": "r_1796761221409_l27b",
+      "loserName": "TEST-2",
+      "delta": 15,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:16 PM"
+    },
+    {
+      "id": "m_1796761336033",
+      "winnerId": "r_1796761221409_l27b",
+      "winnerName": "TEST-2",
+      "loserId": "r_1796761218617_m56h",
+      "loserName": "TEST-1",
+      "delta": 15,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:16 PM"
+    },
+    {
+      "id": "m_1796761335705",
+      "winnerId": "r_1796761330209_mq4a",
+      "winnerName": "TEST-8",
+      "loserId": "r_1796761243313_9je5",
+      "loserName": "TEST-6",
+      "delta": 16,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:15 PM"
+    },
+    {
+      "id": "m_1796761335198",
+      "winnerId": "r_1796761326905_as68",
+      "winnerName": "TEST-7",
+      "loserId": "r_1796761235689_025b",
+      "loserName": "TEST-3",
+      "delta": 17,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:15 PM"
+    },
+    {
+      "id": "m_1796761334838",
+      "winnerId": "r_1796761241345_33q5",
+      "winnerName": "TEST-5",
+      "loserId": "r_1796761238217_dkd4",
+      "loserName": "TEST-4",
+      "delta": 17,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:22:14 PM"
+    },
+    {
+      "id": "m_1796761279880",
+      "winnerId": "r_1796761241345_33q5",
+      "winnerName": "TEST-5",
+      "loserId": "r_1796761243313_9je5",
+      "loserName": "TEST-6",
+      "delta": 17,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:21:19 PM"
+    },
+    {
+      "id": "m_1796761279117",
+      "winnerId": "r_1796761235689_025b",
+      "winnerName": "TEST-3",
+      "loserId": "r_1796761218617_m56h",
+      "loserName": "TEST-1",
+      "delta": 15,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:21:19 PM"
+    },
+    {
+      "id": "m_1796761277702",
+      "winnerId": "r_1796761238217_dkd4",
+      "winnerName": "TEST-4",
+      "loserId": "r_1796761221409_l27b",
+      "loserName": "TEST-2",
+      "delta": 15,
+      "source": "TOURNAMENT",
+      "timestamp": "12/8/2026, 2:21:17 PM"
+    },
+    {
+      "id": "m_1796761253586",
+      "winnerId": "r_1796761218617_m56h",
+      "winnerName": "TEST-1",
+      "loserId": "r_1796761243313_9je5",
+      "loserName": "TEST-6",
+      "delta": 19,
+      "source": "LADDER",
+      "timestamp": "12/8/2026, 2:20:53 PM"
+    },
+    {
+      "id": "m_1796761251912",
+      "winnerId": "r_1796761238217_dkd4",
+      "winnerName": "TEST-4",
+      "loserId": "r_1796761218617_m56h",
+      "loserName": "TEST-1",
+      "delta": 15,
+      "source": "LADDER",
+      "timestamp": "12/8/2026, 2:20:51 PM"
+    },
+    {
+      "id": "m_1796761248693",
+      "winnerId": "r_1796761243313_9je5",
+      "winnerName": "TEST-6",
+      "loserId": "r_1796761221409_l27b",
+      "loserName": "TEST-2",
+      "delta": 16,
+      "source": "LADDER",
+      "timestamp": "12/8/2026, 2:20:48 PM"
+    },
+    {
+      "id": "m_1796761247165",
+      "winnerId": "r_1796761243313_9je5",
+      "winnerName": "TEST-6",
+      "loserId": "r_1796761218617_m56h",
+      "loserName": "TEST-1",
+      "delta": 15,
+      "source": "LADDER",
+      "timestamp": "12/8/2026, 2:20:47 PM"
+    },
+    {
+      "id": "m_1796761225708",
+      "winnerId": "r_1796761221409_l27b",
+      "winnerName": "TEST-2",
+      "loserId": "r_1796761218617_m56h",
+      "loserName": "TEST-1",
+      "delta": 16,
+      "source": "LADDER",
+      "timestamp": "12/8/2026, 2:20:25 PM"
+    }
+  ],
+  "bracket": {
+    "updateElo": true,
+    "rounds": [
+      [
+        {
+          "id": "bm_0_0",
+          "p1Id": "r_1796761238217_dkd4",
+          "p2Id": "r_1796761241345_33q5",
+          "winnerId": "r_1796761241345_33q5"
+        },
+        {
+          "id": "bm_0_1",
+          "p1Id": "r_1796761235689_025b",
+          "p2Id": "r_1796761326905_as68",
+          "winnerId": "r_1796761326905_as68"
+        },
+        {
+          "id": "bm_0_2",
+          "p1Id": "r_1796761330209_mq4a",
+          "p2Id": "r_1796761243313_9je5",
+          "winnerId": "r_1796761330209_mq4a"
+        },
+        {
+          "id": "bm_0_3",
+          "p1Id": "r_1796761221409_l27b",
+          "p2Id": "r_1796761218617_m56h",
+          "winnerId": "r_1796761221409_l27b"
+        }
+      ],
+      [
+        {
+          "id": "bm_1_0",
+          "p1Id": "r_1796761241345_33q5",
+          "p2Id": "r_1796761326905_as68",
+          "winnerId": "r_1796761326905_as68"
+        },
+        {
+          "id": "bm_1_1",
+          "p1Id": "r_1796761330209_mq4a",
+          "p2Id": "r_1796761221409_l27b",
+          "winnerId": "r_1796761330209_mq4a"
+        }
+      ],
+      [
+        {
+          "id": "bm_2_0",
+          "p1Id": "r_1796761326905_as68",
+          "p2Id": "r_1796761330209_mq4a",
+          "winnerId": "r_1796761330209_mq4a"
+        }
+      ]
+    ]
+  }
 }
