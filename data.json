@@ -1,59 +1,6 @@
 {
-  "exportedAt": "2026-12-08T18:15:53.621Z",
-  "players": [
-    {
-      "id": "1796750943382.468",
-      "name": "com",
-      "elo": 1216,
-      "wins": 1,
-      "losses": 0,
-      "streak": 1
-    },
-    {
-      "id": "1796750962342.6182",
-      "name": "bugz",
-      "elo": 1184,
-      "wins": 0,
-      "losses": 1,
-      "streak": -1
-    }
-  ],
-  "matches": [
-    {
-      "id": "1796752673204",
-      "type": "admin_edit",
-      "note": "ADMIN EDIT: com set to 1216 Elo (1W-0L)",
-      "timestamp": 1796752673204
-    },
-    {
-      "id": "1796752668211",
-      "type": "admin_edit",
-      "note": "ADMIN EDIT: com set to 1216 Elo (2W-0L)",
-      "timestamp": 1796752668211
-    },
-    {
-      "id": "1796751012252.0532",
-      "winnerName": "com",
-      "loserName": "bugz",
-      "gain": 16,
-      "loss": -16,
-      "timestamp": 1796751012252
-    }
-  ],
-  "tournament": {
-    "name": "TAU CETI CUP",
-    "updateElo": true,
-    "rounds": [
-      [
-        {
-          "p1Id": "1796750943382.468",
-          "p1Name": "com",
-          "p2Id": "1796750962342.6182",
-          "p2Name": "bugz",
-          "winnerId": null,
-          "winnerName": null
-        }
-      ]
-    ]
-  }
+  "exportedAt": "2026-12-08T18:18:55.400Z",
+  "players": [],
+  "matches": [],
+  "tournament": null
 }
