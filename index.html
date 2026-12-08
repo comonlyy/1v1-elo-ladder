@@ -3,438 +3,505 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAU CETI IV // 1v1 Runner Ladder</title>
+  <title>TAU CETI IV // 1v1 RUNNER ELO LADDER</title>
   <style>
-:root {
-  --bg: #07090d;
-  --panel: rgba(13, 18, 26, 0.88);
-  --panel-2: rgba(8, 12, 18, 0.94);
-  --volt: #dcff00;
-  --cyan: #00f0ff;
-  --crimson: #ff2a5f;
-  --amber: #ffae00;
-  --text: #eef3f8;
-  --muted: #7f8fa4;
-  --border: #1e293b;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(7, 9, 13, 0.84), rgba(7, 9, 13, 0.9)),
-    url("bg.jpg"),
-    radial-gradient(circle at 85% 15%, rgba(220, 255, 0, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 12% 85%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
-    linear-gradient(rgba(220, 255, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(220, 255, 0, 0.03) 1px, transparent 1px);
-  background-size: cover, cover, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  background-attachment: fixed;
-  color: var(--text);
-  padding: 20px 16px 56px;
-  min-height: 100vh;
-}
-.hud-ring {
-  position: fixed;
-  top: -180px;
-  right: -180px;
-  width: 520px;
-  height: 520px;
-  border: 1px solid rgba(220, 255, 0, 0.09);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-.hud-ring::after {
-  content: "";
-  position: absolute;
-  inset: 48px;
-  border: 1px dashed rgba(0, 240, 255, 0.09);
-  border-radius: 50%;
-}
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--volt);
-  margin-bottom: 18px;
-  position: relative;
-}
-.kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  color: var(--volt);
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-h1 {
-  margin: 0;
-  font-size: 1.55rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.subtitle {
-  color: var(--muted);
-  font-size: 0.82rem;
-  margin-top: 4px;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-button {
-  background: var(--volt);
-  color: #07090d;
-  border: 1px solid var(--volt);
-  padding: 8px 14px;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-}
-button:hover { opacity: 0.88; }
-button:disabled { opacity: 0.35; cursor: not-allowed; }
-button.secondary {
-  background: var(--panel-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-button.cyan {
-  background: rgba(0, 240, 255, 0.12);
-  color: var(--cyan);
-  border: 1px solid rgba(0, 240, 255, 0.45);
-}
-button.danger {
-  background: rgba(255, 42, 95, 0.14);
-  color: #ff7a9c;
-  border: 1px solid rgba(255, 42, 95, 0.45);
-}
-button.sm {
-  padding: 4px 8px;
-  font-size: 0.72rem;
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-.tab-btn {
-  background: var(--panel);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 10px 18px;
-}
-.tab-btn.active {
-  background: var(--volt);
-  color: #07090d;
-  border-color: var(--volt);
-}
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-@media (max-width: 820px) {
-  .grid-2 { grid-template-columns: 1fr; }
-}
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 18px;
-  margin-bottom: 16px;
-  position: relative;
-}
-.card::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid var(--volt);
-  border-right: 2px solid var(--volt);
-}
-.card h2 {
-  margin: 0 0 12px;
-  font-size: 0.98rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--volt);
-}
-.row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-input, select {
-  background: var(--panel-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 9px 11px;
-  font-family: inherit;
-  font-size: 0.88rem;
-  flex: 1;
-  min-width: 110px;
-}
-input.inline-edit {
-  padding: 5px 7px;
-  font-size: 0.82rem;
-  min-width: 0;
-  width: 100%;
-}
-.preview {
-  margin-top: 10px;
-  font-size: 0.84rem;
-  color: var(--muted);
-  min-height: 20px;
-}
-.pos { color: var(--volt); font-weight: 700; }
-.neg { color: var(--crimson); font-weight: 700; }
-.muted { color: var(--muted); }
-.empty { color: var(--muted); font-size: 0.86rem; padding: 10px 0; }
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
-}
-@media (max-width: 720px) {
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-}
-.stat-box {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  padding: 12px 14px;
-}
-.stat-label {
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.stat-val {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--volt);
-  margin-top: 4px;
-}
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-.tier-badge {
-  display: inline-block;
-  padding: 3px 8px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  border: 1px solid currentColor;
-  white-space: nowrap;
-}
-.t-prime { color: var(--volt); background: rgba(220, 255, 0, 0.12); box-shadow: 0 0 10px rgba(220, 255, 0, 0.18); }
-.t-vanguard { color: var(--crimson); background: rgba(255, 42, 95, 0.12); }
-.t-operative { color: var(--cyan); background: rgba(0, 240, 255, 0.1); }
-.t-runner { color: #38bdf8; background: rgba(56, 189, 248, 0.1); }
-.t-recruit { color: #a3b8cc; background: rgba(163, 184, 204, 0.08); }
-.t-stray { color: #64748b; background: rgba(100, 116, 139, 0.08); }
-.table-wrap { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 680px;
-}
-th, td {
-  text-align: left;
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.86rem;
-}
-th {
-  color: var(--muted);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.elo-val {
-  font-weight: 700;
-  color: var(--volt);
-}
-.log-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 360px;
-  overflow-y: auto;
-}
-.log-item {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  padding: 10px 12px;
-  font-size: 0.84rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.roster-checks {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 8px;
-  margin: 12px 0;
-}
-.check-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  padding: 8px 10px;
-  font-size: 0.84rem;
-  cursor: pointer;
-}
-.check-pill input {
-  flex: 0;
-  min-width: auto;
-  accent-color: var(--volt);
-}
-.bracket-scroll {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-}
-.bracket-round {
-  min-width: 230px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  gap: 14px;
-}
-.round-title {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cyan);
-  margin-bottom: 4px;
-}
-.match-box {
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.slot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 7px 9px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid transparent;
-  font-size: 0.84rem;
-}
-.slot.clickable { cursor: pointer; }
-.slot.clickable:hover { border-color: var(--volt); }
-.slot.winner {
-  border-color: var(--volt);
-  background: rgba(220, 255, 0, 0.1);
-  color: var(--volt);
-  font-weight: 700;
-}
-.champ-banner {
-  padding: 12px 16px;
-  background: rgba(220, 255, 0, 0.12);
-  border: 1px solid var(--volt);
-  color: var(--volt);
-  font-weight: 700;
-  margin-bottom: 14px;
-  letter-spacing: 0.05em;
-}
-</style>
+    :root {
+      --bg: #050709;
+      --panel: rgba(11, 15, 20, 0.88);
+      --panel-2: rgba(16, 22, 30, 0.92);
+      --text: #f1f5f9;
+      --muted: #7f8ea3;
+      --volt: #dcff00;
+      --cyan: #00f0ff;
+      --crimson: #ff2a55;
+      --amber: #ff9e00;
+      --border: rgba(220, 255, 0, 0.22);
+      --border-dim: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 28px 16px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Optional user wallpaper bg.jpg */
+    .wallpaper-layer {
+      position: fixed;
+      inset: 0;
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      filter: contrast(1.15) saturate(1.1);
+      z-index: -4;
+      pointer-events: none;
+    }
+
+    /* Marathon cyber-brutalist coordinate grid & target rings */
+    .hud-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(220, 255, 0, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(220, 255, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 255, 0, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .hud-reticle {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 680px;
+      height: 680px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(220, 255, 0, 0.06);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 90px rgba(5, 7, 9, 0),
+        0 0 0 91px rgba(0, 240, 255, 0.04),
+        0 0 0 180px rgba(5, 7, 9, 0),
+        0 0 0 181px rgba(220, 255, 0, 0.035);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.24) 4px
+      );
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hud-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--volt);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--volt);
+      margin-right: 8px;
+      box-shadow: 0 0 8px var(--volt);
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    header::before, header::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--volt);
+      border-style: solid;
+    }
+    header::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    header::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    h1 span { color: var(--volt); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: rgba(220, 255, 0, 0.06);
+      color: var(--volt);
+      letter-spacing: 0.06em;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--panel);
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--volt);
+      padding: 12px 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #ffffff;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border-dim);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--volt);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--volt);
+      color: #050709;
+      border-color: var(--volt);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border-dim);
+      padding: 20px;
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--volt);
+    }
+
+    .search-input {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-width: 220px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--volt);
+    }
+
+    .tier-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.72rem;
+    }
+
+    .tier-chip {
+      padding: 4px 8px;
+      border: 1px solid var(--border-dim);
+      background: rgba(5, 7, 9, 0.65);
+      letter-spacing: 0.05em;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-dim);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    tr:hover td {
+      background: rgba(220, 255, 0, 0.03);
+    }
+
+    .rank-num {
+      font-weight: 700;
+      color: var(--volt);
+    }
+
+    .elo-val {
+      font-weight: 700;
+      color: var(--cyan);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid currentColor;
+    }
+
+    .t-prime { color: #dcff00; background: rgba(220, 255, 0, 0.12); box-shadow: 0 0 10px rgba(220, 255, 0, 0.18); }
+    .t-vanguard { color: #ff2a55; background: rgba(255, 42, 85, 0.1); }
+    .t-operative { color: #ff9e00; background: rgba(255, 158, 0, 0.1); }
+    .t-runner { color: #00f0ff; background: rgba(0, 240, 255, 0.1); }
+    .t-recruit { color: #94a3b8; background: rgba(148, 163, 184, 0.1); }
+    .t-stray { color: #64748b; background: rgba(100, 116, 139, 0.08); }
+
+    .pos { color: var(--volt); font-weight: 700; }
+    .neg { color: var(--crimson); font-weight: 700; }
+    .muted { color: var(--muted); }
+
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-row {
+      background: var(--panel-2);
+      border: 1px solid var(--border-dim);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .bracket-grid {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .round-col {
+      min-width: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .round-title {
+      font-size: 0.75rem;
+      color: var(--volt);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .match-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border-dim);
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+
+    .slot {
+      padding: 5px 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .slot.winner {
+      color: var(--volt);
+      font-weight: 700;
+      background: rgba(220, 255, 0, 0.08);
+    }
+
+    .champ-banner {
+      border: 1px solid var(--volt);
+      background: rgba(220, 255, 0, 0.1);
+      color: var(--volt);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hidden { display: none; }
+    .empty { color: var(--muted); font-size: 0.86rem; padding: 14px 0; }
+  </style>
 </head>
 <body>
-  <div class="hud-ring"></div>
+  <div class="wallpaper-layer"></div>
+  <div class="hud-grid"></div>
+  <div class="hud-reticle"></div>
+  <div class="scanlines"></div>
+
   <div class="container">
+    <div class="hud-topbar">
+      <div><span class="status-dot"></span>UESC // TAU CETI IV COMBAT TELEMETRY</div>
+      <div>READ-ONLY PUBLIC UPLINK</div>
+    </div>
+
     <header>
       <div>
-        <div class="kicker">UESC // PUBLIC TELEMETRY FEED · READ-ONLY SHOWCASE</div>
-        <h1>1v1 Runner Ladder</h1>
-        <div id="syncSubtitle" class="subtitle">Connecting to ladder telemetry (data.json)...</div>
+        <h1>RUNNER <span>1V1</span> ELO LADDER</h1>
+        <div class="subtitle">START ELO: 1200 · K-FACTOR: 32 · ARACHNE COMBAT CLASSIFICATION</div>
       </div>
-      <div class="actions">
-        <button id="refreshBtn" class="cyan" type="button">Refresh Feed</button>
-      </div>
+      <div id="syncStatus" class="sync-badge">LINKING DATA.JSON...</div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="standingsTab" type="button">Rank Standings</button>
-      <button class="tab-btn" data-tab="matchesTab" type="button">Recent Matches</button>
-      <button class="tab-btn" data-tab="tournamentsTab" type="button">Tournament Bracket</button>
-    </nav>
-
-    <section id="standingsTab" class="tab-panel active">
-      <div class="card">
-        <h2>Classification Standings</h2>
-        <div id="statsBar" class="stats-bar"></div>
-        <div class="legend">
-          <span>CLASSIFICATIONS:</span>
-          <span class="tier-badge t-prime">PRIME // ARACHNE (1450+)</span>
-          <span class="tier-badge t-vanguard">VANGUARD // MIDA (1350+)</span>
-          <span class="tier-badge t-operative">OPERATIVE // TRAXUS (1250+)</span>
-          <span class="tier-badge t-runner">RUNNER // CYAC (1150+)</span>
-          <span class="tier-badge t-recruit">RECRUIT // UESC (1050+)</span>
-          <span class="tier-badge t-stray">STRAY // SHELL (&lt;1050)</span>
-        </div>
-        <div class="row" style="margin-bottom:12px;">
-          <input id="searchInput" type="text" placeholder="Search runner callsign..." />
-        </div>
-        <div id="standingsWrap" class="table-wrap"></div>
+    <div class="stats-strip">
+      <div class="stat-box">
+        <div class="stat-label">Active Runners</div>
+        <div id="statPlayers" class="stat-value">0</div>
       </div>
+      <div class="stat-box">
+        <div class="stat-label">Logged Engagements</div>
+        <div id="statMatches" class="stat-value">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">#1 Prime Runner</div>
+        <div id="statLeader" class="stat-value">-</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Average Rating</div>
+        <div id="statAvgElo" class="stat-value">1200</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="standings">Rank Standings</button>
+      <button class="tab-btn" data-tab="matches">Combat Telemetry</button>
+      <button class="tab-btn" data-tab="tournament">Tournament Bracket</button>
+    </div>
+
+    <section id="tab-standings" class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Classification Standings</h2>
+        <input id="searchInput" class="search-input" type="text" placeholder="Filter callsign..." />
+      </div>
+
+      <div class="tier-legend">
+        <span class="tier-chip t-prime">1450+ PRIME // ARACHNE</span>
+        <span class="tier-chip t-vanguard">1350+ VANGUARD // MIDA</span>
+        <span class="tier-chip t-operative">1250+ OPERATIVE // TRAXUS</span>
+        <span class="tier-chip t-runner">1150+ RUNNER // CYAC</span>
+        <span class="tier-chip t-recruit">1050+ RECRUIT // UESC</span>
+        <span class="tier-chip t-stray">&lt;1050 STRAY // SHELL</span>
+      </div>
+
+      <div id="standingsWrap" class="table-wrap"></div>
     </section>
 
-    <section id="matchesTab" class="tab-panel">
-      <div class="card">
-        <h2>Combat &amp; Standing Telemetry Log</h2>
-        <div id="historyList" class="log-list"></div>
+    <section id="tab-matches" class="panel hidden">
+      <div class="panel-header">
+        <h2 class="panel-title">Recent Combat Telemetry</h2>
       </div>
+      <div id="matchesWrap" class="match-list"></div>
     </section>
 
-    <section id="tournamentsTab" class="tab-panel">
-      <div class="card">
-        <h2 id="activeTourneyTitle">Tournament Bracket</h2>
-        <div id="bracketWrap"></div>
+    <section id="tab-tournament" class="panel hidden">
+      <div class="panel-header">
+        <h2 class="panel-title" id="tourneyTitle">Active Elimination Bracket</h2>
       </div>
+      <div id="tourneyWrap"></div>
     </section>
   </div>
 
   <script>
-    const START_ELO = 1200;
-    let ladderData = { players: new Array(), matches: new Array(), tournament: null, exportedAt: null };
+    let ladderData = { players: [], matches: [], tournament: null, exportedAt: null };
 
     function getTier(elo) {
       if (elo >= 1450) return { label: "PRIME // ARACHNE", cls: "t-prime" };
@@ -445,197 +512,193 @@ th {
       return { label: "STRAY // SHELL", cls: "t-stray" };
     }
 
-    function el(tag, cls, text) {
-      const node = document.createElement(tag);
-      if (cls) node.className = cls;
-      if (text !== undefined) node.textContent = text;
-      return node;
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
     }
 
-    document.querySelectorAll(".tab-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
-        document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
-        btn.classList.add("active");
-        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
-      });
-    });
+    function renderStats() {
+      const players = ladderData.players || [];
+      const matches = ladderData.matches || [];
+      document.getElementById("statPlayers").textContent = players.length;
+      document.getElementById("statMatches").textContent = matches.length;
+
+      if (players.length === 0) {
+        document.getElementById("statLeader").textContent = "-";
+        document.getElementById("statAvgElo").textContent = "1200";
+        return;
+      }
+
+      const sorted = [...players].sort((a, b) => b.elo - a.elo || b.wins - a.wins);
+      document.getElementById("statLeader").textContent = sorted[0].name;
+      const avg = Math.round(players.reduce((sum, p) => sum + Number(p.elo || 1200), 0) / players.length);
+      document.getElementById("statAvgElo").textContent = avg;
+    }
 
     function renderStandings() {
-      const statsBar = document.getElementById("statsBar");
       const wrap = document.getElementById("standingsWrap");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const ranked = ladderData.players.slice().sort(function (a, b) {
+      const players = [...(ladderData.players || [])].sort((a, b) => {
         if (b.elo !== a.elo) return b.elo - a.elo;
         return b.wins - a.wins || a.name.localeCompare(b.name);
       });
 
-      const avgElo = ranked.length > 0
-        ? Math.round(ranked.reduce(function (acc, p) { return acc + p.elo; }, 0) / ranked.length)
-        : START_ELO;
+      const rankedWithIdx = players.map((p, i) => ({ ...p, globalRank: i + 1 }));
+      const filtered = query
+        ? rankedWithIdx.filter((p) => p.name.toLowerCase().includes(query))
+        : rankedWithIdx;
 
-      statsBar.innerHTML = "";
-      [
-        ["Active Runners", String(ranked.length)],
-        ["Logged Matches", String(ladderData.matches.filter(function (m) { return m.note !== "ADMIN_EDIT"; }).length)],
-        ["#1 Prime Runner", ranked.length > 0 ? ranked[0].name : "-"],
-        ["Average Rating", String(avgElo)]
-      ].forEach(function (pair) {
-        const box = el("div", "stat-box");
-        box.appendChild(el("div", "stat-label", pair[0]));
-        box.appendChild(el("div", "stat-val", pair[1]));
-        statsBar.appendChild(box);
-      });
-
-      wrap.innerHTML = "";
-      if (ranked.length === 0) {
-        wrap.appendChild(el("div", "empty", "No runner data available yet."));
+      if (filtered.length === 0) {
+        wrap.innerHTML = '<div class="empty">NO RUNNER TELEMETRY FOUND.</div>';
         return;
       }
 
-      const table = document.createElement("table");
-      const thead = document.createElement("thead");
-      const hRow = document.createElement("tr");
-      ["Rank", "Runner", "Classification", "Elo", "Record", "Win %", "Streak"].forEach(function (h) {
-        hRow.appendChild(el("th", "", h));
-      });
-      thead.appendChild(hRow);
-      table.appendChild(thead);
-
-      const tbody = document.createElement("tbody");
-      ranked.forEach(function (p, idx) {
-        if (query && p.name.toLowerCase().indexOf(query) === -1) return;
-        const tr = document.createElement("tr");
-        const total = p.wins + p.losses;
-        const winPct = total > 0 ? Math.round((p.wins / total) * 100) + "%" : "0%";
+      const rows = filtered.map((p) => {
         const tier = getTier(p.elo);
+        const total = (p.wins || 0) + (p.losses || 0);
+        const winPct = total > 0 ? Math.round((p.wins / total) * 100) + "%" : "0%";
+        let streakHtml = '<span class="muted">-</span>';
+        if (p.streak > 0) streakHtml = '<span class="pos">' + p.streak + 'W</span>';
+        else if (p.streak < 0) streakHtml = '<span class="neg">' + Math.abs(p.streak) + 'L</span>';
 
-        tr.appendChild(el("td", "", "#" + (idx + 1)));
+        return (
+          '<tr>' +
+            '<td class="rank-num">#' + p.globalRank + '</td>' +
+            '<td><strong>' + escapeHtml(p.name) + '</strong></td>' +
+            '<td><span class="badge ' + tier.cls + '">' + tier.label + '</span></td>' +
+            '<td class="elo-val">' + p.elo + '</td>' +
+            '<td>' + (p.wins || 0) + 'W - ' + (p.losses || 0) + 'L</td>' +
+            '<td>' + winPct + '</td>' +
+            '<td>' + streakHtml + '</td>' +
+          '</tr>'
+        );
+      }).join("");
 
-        const tdName = document.createElement("td");
-        tdName.appendChild(el("strong", "", p.name));
-        tr.appendChild(tdName);
-
-        const tdTier = document.createElement("td");
-        tdTier.appendChild(el("span", "tier-badge " + tier.cls, tier.label));
-        tr.appendChild(tdTier);
-
-        tr.appendChild(el("td", "elo-val", String(p.elo)));
-        tr.appendChild(el("td", "", p.wins + "W - " + p.losses + "L"));
-        tr.appendChild(el("td", "", winPct));
-
-        if (p.streak > 0) tr.appendChild(el("td", "pos", p.streak + "W"));
-        else if (p.streak < 0) tr.appendChild(el("td", "neg", Math.abs(p.streak) + "L"));
-        else tr.appendChild(el("td", "muted", "-"));
-
-        tbody.appendChild(tr);
-      });
-
-      table.appendChild(tbody);
-      wrap.appendChild(table);
+      wrap.innerHTML =
+        '<table>' +
+          '<thead>' +
+            '<tr>' +
+              '<th>Rank</th>' +
+              '<th>Callsign</th>' +
+              '<th>Classification</th>' +
+              '<th>Elo</th>' +
+              '<th>Record</th>' +
+              '<th>Win %</th>' +
+              '<th>Streak</th>' +
+            '</tr>' +
+          '</thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>';
     }
+
+    function renderMatches() {
+      const wrap = document.getElementById("matchesWrap");
+      const matches = ladderData.matches || [];
+      if (matches.length === 0) {
+        wrap.innerHTML = '<div class="empty">NO COMBAT LOGS RECORDED YET.</div>';
+        return;
+      }
+
+      wrap.innerHTML = matches.slice(0, 50).map((m) => {
+        const dt = m.timestamp ? new Date(m.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+        if (m.note) {
+          return (
+            '<div class="match-row">' +
+              '<div><span class="badge t-operative">ADMIN LOG</span> ' + escapeHtml(m.note) + '</div>' +
+              '<span class="muted">' + escapeHtml(dt) + '</span>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="match-row">' +
+            '<div>' +
+              '<strong>' + escapeHtml(m.winnerName) + '</strong> <span class="pos">(+' + m.gain + ')</span>' +
+              ' <span class="muted">ELIMINATED</span> ' +
+              '<strong>' + escapeHtml(m.loserName) + '</strong> <span class="neg">(' + m.loss + ')</span>' +
+            '</div>' +
+            '<span class="muted">' + escapeHtml(dt) + '</span>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function renderTournament() {
+      const titleEl = document.getElementById("tourneyTitle");
+      const wrap = document.getElementById("tourneyWrap");
+      const t = ladderData.tournament;
+
+      if (!t || !Array.isArray(t.rounds) || t.rounds.length === 0) {
+        titleEl.textContent = "Active Elimination Bracket";
+        wrap.innerHTML = '<div class="empty">NO ACTIVE TOURNAMENT BRACKET DEPLOYED.</div>';
+        return;
+      }
+
+      titleEl.textContent = t.name || "Active Elimination Bracket";
+      let html = "";
+
+      if (t.champion) {
+        html += '<div class="champ-banner">TOURNAMENT CHAMPION // ' + escapeHtml(t.champion) + '</div>';
+      }
+
+      html += '<div class="bracket-grid">';
+      t.rounds.forEach((round, rIdx) => {
+        const label = rIdx === t.rounds.length - 1 ? "Finals" : "Round " + (rIdx + 1);
+        html += '<div class="round-col"><div class="round-title">' + label + '</div>';
+        round.forEach((match) => {
+          const p1 = match.p1 ? match.p1.name : "TBD";
+          const p2 = match.p2 ? match.p2.name : (match.isBye ? "BYE" : "TBD");
+          const w1 = match.winnerId && match.p1 && match.winnerId === match.p1.id ? " winner" : "";
+          const w2 = match.winnerId && match.p2 && match.winnerId === match.p2.id ? " winner" : "";
+          html +=
+            '<div class="match-card">' +
+              '<div class="slot' + w1 + '"><span>' + escapeHtml(p1) + '</span></div>' +
+              '<div class="slot' + w2 + '"><span>' + escapeHtml(p2) + '</span></div>' +
+            '</div>';
+        });
+        html += '</div>';
+      });
+      html += '</div>';
+      wrap.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderStandings();
+      renderMatches();
+      renderTournament();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll("section.panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("tab-" + target).classList.remove("hidden");
+      });
+    });
 
     document.getElementById("searchInput").addEventListener("input", renderStandings);
 
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-      list.innerHTML = "";
-      if (ladderData.matches.length === 0) {
-        list.appendChild(el("div", "empty", "No matches recorded yet."));
-        return;
-      }
-      ladderData.matches.slice(0, 50).forEach(function (m) {
-        const time = new Date(m.timestamp).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-        const row = el("div", "log-item");
-        const left = el("div");
-        if (m.note === "ADMIN_EDIT") {
-          left.appendChild(el("span", "muted", "[ADMIN ADJUSTMENT] "));
-          left.appendChild(el("strong", "", m.winnerName));
-          left.appendChild(document.createTextNode(" → " + m.summary));
-        } else {
-          left.appendChild(el("strong", "", m.winnerName));
-          left.appendChild(document.createTextNode(" (+" + m.gain + ") def. "));
-          left.appendChild(el("strong", "", m.loserName));
-          left.appendChild(document.createTextNode(" (" + m.loss + ")"));
-          if (m.note) left.appendChild(el("span", "muted", " [" + m.note + "]"));
-        }
-        row.appendChild(left);
-        row.appendChild(el("span", "muted", time));
-        list.appendChild(row);
-      });
-    }
-
-    function renderBracket() {
-      const titleEl = document.getElementById("activeTourneyTitle");
-      const wrap = document.getElementById("bracketWrap");
-      wrap.innerHTML = "";
-
-      if (!ladderData.tournament) {
-        titleEl.textContent = "Tournament Bracket";
-        wrap.appendChild(el("div", "empty", "No active tournament bracket posted."));
-        return;
-      }
-
-      titleEl.textContent = ladderData.tournament.name;
-      const finalRound = ladderData.tournament.rounds[ladderData.tournament.rounds.length - 1];
-      if (finalRound && finalRound[0] && finalRound[0].winner) {
-        wrap.appendChild(el("div", "champ-banner", "CHAMPION // " + finalRound[0].winner.name));
-      }
-
-      const scroll = el("div", "bracket-scroll");
-      ladderData.tournament.rounds.forEach(function (round, rIdx) {
-        const col = el("div", "bracket-round");
-        const rName = rIdx === ladderData.tournament.rounds.length - 1
-          ? "Finals"
-          : (rIdx === ladderData.tournament.rounds.length - 2 ? "Semifinals" : "Round " + (rIdx + 1));
-        col.appendChild(el("div", "round-title", rName));
-
-        round.forEach(function (m) {
-          const box = el("div", "match-box");
-          [m.p1, m.p2].forEach(function (slotPlayer) {
-            const slot = el("div", "slot");
-            if (!slotPlayer) {
-              slot.textContent = rIdx === 0 ? "BYE" : "TBD";
-              slot.classList.add("muted");
-            } else {
-              slot.textContent = slotPlayer.name;
-              if (m.winner && m.winner.id === slotPlayer.id) slot.classList.add("winner");
-            }
-            box.appendChild(slot);
-          });
-          col.appendChild(box);
-        });
-        scroll.appendChild(col);
-      });
-      wrap.appendChild(scroll);
-    }
-
-    async function loadFeed() {
-      const sub = document.getElementById("syncSubtitle");
+    async function loadDataJson() {
+      const statusEl = document.getElementById("syncStatus");
       try {
-        const res = await fetch("data.json?t=" + Date.now());
+        const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        ladderData = {
-          players: Array.isArray(data.players) ? data.players : new Array(),
-          matches: Array.isArray(data.matches) ? data.matches : new Array(),
-          tournament: data.tournament || null,
-          exportedAt: data.exportedAt || null
-        };
-        sub.textContent = ladderData.exportedAt
-          ? "Last Admin Sync: " + new Date(ladderData.exportedAt).toLocaleString()
-          : "Live Feed Connected · Read-Only";
+        ladderData = data;
+        const stamp = data.exportedAt
+          ? new Date(data.exportedAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+          : "ONLINE";
+        statusEl.textContent = "SYNCED // " + stamp;
       } catch (err) {
-        sub.textContent = "Awaiting data.json upload in repository root.";
+        statusEl.textContent = "AWAITING DATA.JSON";
       }
-      renderStandings();
-      renderHistory();
-      renderBracket();
+      renderAll();
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", loadFeed);
-    loadFeed();
+    loadDataJson();
   </script>
 </body>
 </html>
