@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>1v1 Elo Ladder // Public Standings</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1v1 Runners League // Live Standings</title>
 <style>
   :root {
-    --bg: #050709;
-    --panel: rgba(11, 15, 20, 0.88);
-    --panel-solid: #0b0f14;
-    --panel-alt: rgba(16, 22, 29, 0.9);
-    --border: rgba(220, 255, 0, 0.16);
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --volt: #dcff00;
-    --volt-dim: rgba(220, 255, 0, 0.12);
-    --cyan: #00f0ff;
-    --cyan-dim: rgba(0, 240, 255, 0.12);
-    --danger: #ff3b5c;
-    --text: #eef2f6;
-    --muted: #8492a6;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --bg-void: #050709;
+    --bg-panel: rgba(11, 15, 20, 0.88);
+    --bg-panel-solid: #0b0f14;
+    --bg-row: rgba(16, 22, 29, 0.72);
+    --bg-row-hover: rgba(24, 33, 44, 0.92);
+    --border-dim: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(220, 255, 0, 0.35);
+    --volt: #DCFF00;
+    --cyan: #00F0FF;
+    --crimson: #FF2E4D;
+    --amber: #FFB800;
+    --text-main: #E8EEF5;
+    --text-muted: #7F8EA3;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
 
   * {
@@ -30,54 +30,55 @@
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
+    background-color: var(--bg-void);
+    color: var(--text-main);
+    font-family: var(--font-sans);
     min-height: 100vh;
+    line-height: 1.5;
     position: relative;
     overflow-x: hidden;
-    line-height: 1.45;
   }
 
-  /* Simple Marathon-Themed Atmospheric Background */
+  /* Simple Marathon-themed atmospheric backdrop + optional bg.jpg */
   .marathon-bg {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(circle at 14% 12%, rgba(220, 255, 0, 0.075) 0%, transparent 42%),
-      radial-gradient(circle at 86% 85%, rgba(0, 240, 255, 0.065) 0%, transparent 45%),
-      linear-gradient(180deg, rgba(5, 7, 9, 0.72) 0%, rgba(5, 7, 9, 0.94) 100%),
-      url("bg.jpg") center / cover no-repeat;
+      radial-gradient(circle at 12% 10%, rgba(220, 255, 0, 0.07) 0%, transparent 42%),
+      radial-gradient(circle at 88% 85%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      var(--bg-void);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, auto;
   }
 
-  .marathon-grid {
+  .marathon-bg-img {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.16;
+    filter: contrast(1.15) saturate(1.1);
     pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(220, 255, 0, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(220, 255, 0, 0.035) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
   }
 
+  /* Subtle corner HUD registration marks */
   .hud-corner {
     position: fixed;
-    width: 26px;
-    height: 26px;
-    border-color: rgba(220, 255, 0, 0.35);
-    border-style: solid;
-    z-index: 1;
+    width: 24px;
+    height: 24px;
     pointer-events: none;
+    z-index: 10;
+    opacity: 0.45;
   }
-  .hud-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
-  .hud-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
-  .hud-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
-  .hud-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+  .hud-tl { top: 14px; left: 14px; border-top: 2px solid var(--volt); border-left: 2px solid var(--volt); }
+  .hud-tr { top: 14px; right: 14px; border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+  .hud-bl { bottom: 14px; left: 14px; border-bottom: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+  .hud-br { bottom: 14px; right: 14px; border-bottom: 2px solid var(--volt); border-right: 2px solid var(--volt); }
 
   .container {
     max-width: 1120px;
@@ -85,20 +86,19 @@
     padding: 36px 20px 64px;
   }
 
-  /* Header */
   header {
+    border-bottom: 1px solid var(--border-dim);
+    padding-bottom: 22px;
+    margin-bottom: 26px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
     gap: 16px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 24px;
   }
 
-  .eyebrow {
-    font-family: var(--mono);
+  .telemetry-tag {
+    font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.18em;
     color: var(--volt);
@@ -109,104 +109,70 @@
     gap: 8px;
   }
 
-  .pulse-dot {
+  .status-dot {
     width: 7px;
     height: 7px;
-    border-radius: 50%;
     background: var(--volt);
+    border-radius: 50%;
     box-shadow: 0 0 8px var(--volt);
-    display: inline-block;
   }
 
   h1 {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-size: clamp(26px, 4vw, 36px);
     font-weight: 800;
     letter-spacing: -0.02em;
     text-transform: uppercase;
+    color: #FFFFFF;
   }
 
   h1 span {
     color: var(--volt);
   }
 
-  .meta-bar {
-    font-family: var(--mono);
+  .sub-meta {
+    font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--muted);
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
     margin-top: 6px;
   }
 
-  .sync-status {
-    font-family: var(--mono);
+  .sync-badge {
+    font-family: var(--font-mono);
     font-size: 11px;
-    padding: 7px 12px;
-    border: 1px solid var(--border);
-    background: var(--panel);
+    padding: 6px 12px;
+    border: 1px solid var(--border-dim);
+    background: var(--bg-panel);
     color: var(--cyan);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  /* Tier Legend */
-  .tier-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 22px;
-  }
-
-  .tier-chip {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 2px;
-    border: 1px solid var(--border-subtle);
-    background: var(--panel);
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    color: var(--text);
-  }
-
-  .tier-chip:hover,
-  .tier-chip.active {
-    border-color: var(--volt);
-    background: var(--volt-dim);
-    color: var(--volt);
-  }
-
-  .t-prime { color: #dcff00; border-color: rgba(220, 255, 0, 0.35); }
-  .t-vanguard { color: #00f0ff; border-color: rgba(0, 240, 255, 0.3); }
-  .t-operative { color: #a78bfa; border-color: rgba(167, 139, 250, 0.3); }
-  .t-runner { color: #34d399; border-color: rgba(52, 211, 153, 0.3); }
-  .t-recruit { color: #94a3b8; border-color: rgba(148, 163, 184, 0.25); }
-  .t-stray { color: #64748b; border-color: rgba(100, 116, 139, 0.25); }
-
-  /* Tabs */
+  /* Navigation Tabs */
   .tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
 
   .tab-btn {
-    background: var(--panel);
-    border: 1px solid var(--border-subtle);
-    color: var(--muted);
-    font-family: var(--mono);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 10px 16px;
+    padding: 10px 18px;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .tab-btn:hover {
-    color: var(--text);
-    border-color: rgba(220, 255, 0, 0.35);
+    color: #FFF;
+    border-color: rgba(255, 255, 255, 0.25);
   }
 
   .tab-btn.active {
@@ -215,33 +181,83 @@
     border-color: var(--volt);
   }
 
-  .tab-panel {
-    display: none;
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-dim);
+    padding: 22px;
+    backdrop-filter: blur(8px);
+    margin-bottom: 24px;
   }
 
-  .tab-panel.active {
-    display: block;
-  }
-
-  /* Controls & Cards */
-  .toolbar {
+  .panel-header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #FFF;
+  }
+
+  /* Tier Legend */
+  .tier-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .tier-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-dim);
+    background: rgba(255, 255, 255, 0.03);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .tier-pill:hover, .tier-pill.active-filter {
+    border-color: var(--volt);
+    background: rgba(220, 255, 0, 0.1);
+  }
+
+  .t-prime { color: var(--volt); border-color: rgba(220, 255, 0, 0.35); }
+  .t-vanguard { color: var(--cyan); border-color: rgba(0, 240, 255, 0.3); }
+  .t-operative { color: #B892FF; border-color: rgba(184, 146, 255, 0.3); }
+  .t-runner { color: #4ADE80; border-color: rgba(74, 222, 128, 0.3); }
+  .t-recruit { color: #94A3B8; border-color: rgba(148, 163, 184, 0.25); }
+  .t-stray { color: var(--crimson); border-color: rgba(255, 46, 77, 0.3); }
+
+  /* Controls */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 16px;
   }
 
   .search-input {
-    background: var(--panel);
-    border: 1px solid var(--border-subtle);
-    color: var(--text);
-    font-family: var(--mono);
+    background: #070A0E;
+    border: 1px solid var(--border-dim);
+    color: #FFF;
+    font-family: var(--font-mono);
     font-size: 13px;
     padding: 9px 14px;
-    width: 100%;
-    max-width: 320px;
+    min-width: 240px;
+    flex: 1;
     outline: none;
   }
 
@@ -249,30 +265,7 @@
     border-color: var(--volt);
   }
 
-  .stats-summary {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border-subtle);
-    backdrop-filter: blur(8px);
-    padding: 20px;
-    margin-bottom: 20px;
-  }
-
-  .card-title {
-    font-family: var(--mono);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--volt);
-    margin-bottom: 14px;
-  }
-
-  /* Standings Table */
+  /* Table */
   .table-wrap {
     overflow-x: auto;
   }
@@ -285,113 +278,100 @@
 
   th {
     text-align: left;
-    font-family: var(--mono);
+    font-family: var(--font-mono);
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--muted);
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-dim);
   }
 
   td {
-    padding: 13px 14px;
-    border-bottom: 1px solid var(--border-subtle);
-    vertical-align: middle;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    background: var(--bg-row);
   }
 
   tr:hover td {
-    background: rgba(220, 255, 0, 0.03);
+    background: var(--bg-row-hover);
   }
 
-  .rank-num {
-    font-family: var(--mono);
+  .rank-cell {
+    font-family: var(--font-mono);
     font-weight: 700;
-    color: var(--muted);
+    width: 64px;
   }
 
-  .rank-1 { color: var(--volt); font-size: 15px; }
+  .rank-1 { color: var(--volt); }
   .rank-2 { color: var(--cyan); }
-  .rank-3 { color: #a78bfa; }
+  .rank-3 { color: var(--amber); }
 
   .runner-name {
     font-weight: 700;
+    color: #FFF;
     letter-spacing: 0.02em;
   }
 
-  .elo-val {
-    font-family: var(--mono);
+  .elo-badge {
+    font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 15px;
-    color: var(--text);
+    font-size: 14px;
+    color: var(--volt);
   }
 
-  .record-val {
-    font-family: var(--mono);
+  .record-mono {
+    font-family: var(--font-mono);
     font-size: 13px;
   }
 
-  .w-count { color: var(--volt); }
-  .l-count { color: var(--danger); }
+  .w-num { color: #4ADE80; }
+  .l-num { color: var(--crimson); }
 
-  .tier-badge {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 3px 8px;
-    border: 1px solid currentColor;
-    letter-spacing: 0.06em;
-  }
-
-  /* Match History */
+  /* Match Logs */
   .match-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
-  .match-item {
+  .match-card {
+    background: var(--bg-row);
+    border: 1px solid var(--border-dim);
+    border-left: 3px solid var(--volt);
+    padding: 12px 16px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 12px 14px;
-    background: var(--panel-alt);
-    border: 1px solid var(--border-subtle);
-    border-left: 3px solid var(--volt);
-    font-size: 14px;
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
 
-  .match-players {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .winner-tag {
+  .match-winner {
     color: var(--volt);
     font-weight: 700;
   }
 
-  .elim-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    padding: 2px 6px;
-    background: rgba(255, 59, 92, 0.14);
-    color: var(--danger);
-    border: 1px solid rgba(255, 59, 92, 0.3);
-    letter-spacing: 0.08em;
+  .match-loser {
+    color: var(--text-muted);
+  }
+
+  .match-tag {
+    font-size: 11px;
+    color: var(--crimson);
+    border: 1px solid rgba(255, 46, 77, 0.35);
+    padding: 2px 7px;
+    margin: 0 8px;
   }
 
   .match-meta {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
+    font-size: 11px;
+    color: var(--text-muted);
   }
 
-  /* Bracket */
+  /* Bracket Display */
   .bracket-grid {
     display: flex;
     gap: 24px;
@@ -399,7 +379,7 @@
     padding-bottom: 12px;
   }
 
-  .round-col {
+  .bracket-round {
     min-width: 240px;
     display: flex;
     flex-direction: column;
@@ -407,317 +387,327 @@
   }
 
   .round-title {
-    font-family: var(--mono);
+    font-family: var(--font-mono);
     font-size: 11px;
     color: var(--cyan);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     padding-bottom: 6px;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-dim);
   }
 
   .bracket-match {
-    background: var(--panel-alt);
-    border: 1px solid var(--border-subtle);
+    background: var(--bg-row);
+    border: 1px solid var(--border-dim);
     padding: 10px 12px;
-    font-family: var(--mono);
+    font-family: var(--font-mono);
     font-size: 12px;
   }
 
-  .bracket-slot {
+  .b-slot {
     display: flex;
     justify-content: space-between;
     padding: 4px 0;
   }
 
-  .bracket-slot + .bracket-slot {
-    border-top: 1px solid var(--border-subtle);
+  .b-slot + .b-slot {
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
     margin-top: 4px;
     padding-top: 6px;
   }
 
-  .bracket-winner {
+  .b-win {
     color: var(--volt);
     font-weight: 700;
   }
 
   .empty-state {
-    font-family: var(--mono);
+    font-family: var(--font-mono);
     font-size: 13px;
-    color: var(--muted);
-    padding: 24px;
+    color: var(--text-muted);
+    padding: 28px 16px;
     text-align: center;
-    border: 1px dashed var(--border-subtle);
+    border: 1px dashed var(--border-dim);
+  }
+
+  .hidden {
+    display: none !important;
   }
 </style>
 </head>
 <body>
-  <div class="marathon-bg"></div>
-  <div class="marathon-grid"></div>
-  <div class="hud-corner hud-tl"></div>
-  <div class="hud-corner hud-tr"></div>
-  <div class="hud-corner hud-bl"></div>
-  <div class="hud-corner hud-br"></div>
 
-  <div class="container">
-    <header>
-      <div>
-        <div class="eyebrow"><span class="pulse-dot"></span> UESC // TAU CETI IV COMBAT TELEMETRY</div>
-        <h1>1v1 Elo Ladder // <span>Public Standings</span></h1>
-        <div class="meta-bar">START ELO: 1200 &middot; K-FACTOR: 32 &middot; READ-ONLY TELEMETRY UPLINK</div>
-      </div>
-      <div class="sync-status" id="syncStatus">UPLINK: SYNCING DATA.JSON...</div>
-    </header>
+<img src="bg.jpg" alt="" class="marathon-bg-img" onerror="this.style.display='none'">
+<div class="marathon-bg"></div>
+<div class="hud-corner hud-tl"></div>
+<div class="hud-corner hud-tr"></div>
+<div class="hud-corner hud-bl"></div>
+<div class="hud-corner hud-br"></div>
+
+<div class="container">
+  <header>
+    <div>
+      <div class="telemetry-tag"><span class="status-dot"></span> UESC // TAU CETI IV COMBAT TELEMETRY</div>
+      <h1>1v1 Runners League <span>// Standings</span></h1>
+      <div class="sub-meta">START ELO: 1200 &middot; K-FACTOR: 32 &middot; LIVE PUBLIC TELEMETRY UPLINK</div>
+    </div>
+    <div class="sync-badge" id="syncStatus">UPLINK: LOADING DATA.JSON...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="standings">01 // Rank Standings</button>
+    <button class="tab-btn" data-tab="matches">02 // Combat Telemetry</button>
+    <button class="tab-btn" data-tab="tournaments">03 // Active Bracket</button>
+  </nav>
+
+  <!-- TAB 1: STANDINGS -->
+  <section id="tab-standings" class="panel">
+    <div class="panel-header">
+      <div class="panel-title">Classification Standings</div>
+      <div class="sub-meta" id="runnerCount">0 RUNNERS ACTIVE</div>
+    </div>
 
     <div class="tier-legend" id="tierFilters">
-      <button class="tier-chip active" data-tier="ALL">ALL RUNNERS</button>
-      <button class="tier-chip t-prime" data-tier="PRIME // ARACHNE">PRIME // ARACHNE (1450+)</button>
-      <button class="tier-chip t-vanguard" data-tier="VANGUARD // MIDA">VANGUARD // MIDA (1350+)</button>
-      <button class="tier-chip t-operative" data-tier="OPERATIVE // TRAXUS">OPERATIVE // TRAXUS (1250+)</button>
-      <button class="tier-chip t-runner" data-tier="RUNNER // CYAC">RUNNER // CYAC (1150+)</button>
-      <button class="tier-chip t-recruit" data-tier="RECRUIT // UESC">RECRUIT // UESC (1050+)</button>
-      <button class="tier-chip t-stray" data-tier="STRAY // SHELL">STRAY // SHELL (&lt;1050)</button>
+      <span class="tier-pill active-filter" data-tier="ALL">ALL TIERS</span>
+      <span class="tier-pill t-prime" data-tier="PRIME // ARACHNE">PRIME // ARACHNE (1450+)</span>
+      <span class="tier-pill t-vanguard" data-tier="VANGUARD // MIDA">VANGUARD // MIDA (1350+)</span>
+      <span class="tier-pill t-operative" data-tier="OPERATIVE // TRAXUS">OPERATIVE // TRAXUS (1250+)</span>
+      <span class="tier-pill t-runner" data-tier="RUNNER // CYAC">RUNNER // CYAC (1150+)</span>
+      <span class="tier-pill t-recruit" data-tier="RECRUIT // UESC">RECRUIT // UESC (1050+)</span>
+      <span class="tier-pill t-stray" data-tier="STRAY // SHELL">STRAY // SHELL (&lt;1050)</span>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="standings">01 // Rank Standings</button>
-      <button class="tab-btn" data-tab="matches">02 // Combat Telemetry</button>
-      <button class="tab-btn" data-tab="tournaments">03 // Active Bracket</button>
+    <div class="controls-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search Runner callsign...">
     </div>
 
-    <!-- TAB 1: STANDINGS -->
-    <section class="tab-panel active" id="tab-standings">
-      <div class="toolbar">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search Runner callsign..." />
-        <div class="stats-summary" id="statsSummary">0 DEPLOYED RUNNERS</div>
-      </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Runner</th>
+            <th>Classification</th>
+            <th>Elo</th>
+            <th>Record (W-L)</th>
+            <th>Win %</th>
+          </tr>
+        </thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+    </div>
+    <div id="standingsEmpty" class="empty-state hidden">No Runners match current filter or telemetry feed.</div>
+  </section>
 
-      <div class="card">
-        <div class="card-title">Classification Standings</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width: 70px;">Rank</th>
-                <th>Runner Callsign</th>
-                <th>Elo Rating</th>
-                <th>Record (W-L)</th>
-                <th>Win Rate</th>
-                <th>Faction Tier</th>
-              </tr>
-            </thead>
-            <tbody id="standingsBody">
-              <tr><td colspan="6"><div class="empty-state">Awaiting data.json telemetry uplink...</div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+  <!-- TAB 2: MATCHES -->
+  <section id="tab-matches" class="panel hidden">
+    <div class="panel-header">
+      <div class="panel-title">Recent Combat Telemetry</div>
+      <div class="sub-meta" id="matchCount">0 ENGAGEMENTS LOGGED</div>
+    </div>
+    <div id="matchList" class="match-list"></div>
+    <div id="matchesEmpty" class="empty-state hidden">No 1v1 engagements logged yet.</div>
+  </section>
 
-    <!-- TAB 2: MATCHES -->
-    <section class="tab-panel" id="tab-matches">
-      <div class="card">
-        <div class="card-title">Recent Combat Telemetry</div>
-        <div class="match-list" id="matchList">
-          <div class="empty-state">No combat engagements logged yet.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: TOURNAMENTS -->
-    <section class="tab-panel" id="tab-tournaments">
-      <div class="card">
-        <div class="card-title">Active Elimination Bracket</div>
-        <div id="bracketContainer">
-          <div class="empty-state">No active elimination tournament bracket in telemetry.</div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <!-- TAB 3: TOURNAMENTS -->
+  <section id="tab-tournaments" class="panel hidden">
+    <div class="panel-header">
+      <div class="panel-title">Active Elimination Bracket</div>
+      <div class="sub-meta" id="bracketStatus">STANDBY</div>
+    </div>
+    <div id="bracketContainer" class="bracket-grid"></div>
+    <div id="bracketEmpty" class="empty-state">No active tournament bracket synced.</div>
+  </section>
+</div>
 
 <script>
   let state = {
     players: [],
     matches: [],
-    tournament: null
+    bracket: null
   };
-
-  let activeTier = "ALL";
-  let searchQuery = "";
+  let activeTierFilter = 'ALL';
 
   function getTierInfo(elo) {
-    if (elo >= 1450) return { label: "PRIME // ARACHNE", cls: "t-prime" };
-    if (elo >= 1350) return { label: "VANGUARD // MIDA", cls: "t-vanguard" };
-    if (elo >= 1250) return { label: "OPERATIVE // TRAXUS", cls: "t-operative" };
-    if (elo >= 1150) return { label: "RUNNER // CYAC", cls: "t-runner" };
-    if (elo >= 1050) return { label: "RECRUIT // UESC", cls: "t-recruit" };
-    return { label: "STRAY // SHELL", cls: "t-stray" };
+    if (elo >= 1450) return { label: 'PRIME // ARACHNE', cls: 't-prime' };
+    if (elo >= 1350) return { label: 'VANGUARD // MIDA', cls: 't-vanguard' };
+    if (elo >= 1250) return { label: 'OPERATIVE // TRAXUS', cls: 't-operative' };
+    if (elo >= 1150) return { label: 'RUNNER // CYAC', cls: 't-runner' };
+    if (elo >= 1050) return { label: 'RECRUIT // UESC', cls: 't-recruit' };
+    return { label: 'STRAY // SHELL', cls: 't-stray' };
   }
 
   function escapeHtml(str) {
-    return String(str ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
   }
 
   function renderStandings() {
-    const tbody = document.getElementById("standingsBody");
-    const summary = document.getElementById("statsSummary");
+    const tbody = document.getElementById('standingsBody');
+    const empty = document.getElementById('standingsEmpty');
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
 
-    const sorted = [...(state.players || [])].sort((a, b) => (b.elo ?? 1200) - (a.elo ?? 1200));
-    summary.textContent = `${sorted.length} DEPLOYED RUNNER${sorted.length === 1 ? "" : "S"}`;
+    const sorted = [...state.players].sort((a, b) => b.elo - a.elo || b.wins - a.wins);
+    document.getElementById('runnerCount').textContent = `${sorted.length} RUNNERS ACTIVE`;
 
-    const ranked = sorted.map((p, idx) => ({ ...p, globalRank: idx + 1 }));
+    const ranked = sorted.map((p, idx) => ({ ...p, rank: idx + 1, tier: getTierInfo(p.elo) }));
     const filtered = ranked.filter(p => {
-      const tier = getTierInfo(p.elo ?? 1200).label;
-      const matchesTier = activeTier === "ALL" || tier === activeTier;
-      const matchesSearch = !searchQuery || (p.name || "").toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesTier && matchesSearch;
+      const matchesQuery = p.name.toLowerCase().includes(query);
+      const matchesTier = activeTierFilter === 'ALL' || p.tier.label === activeTierFilter;
+      return matchesQuery && matchesTier;
     });
 
-    if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">No matching Runners found in current sector.</div></td></tr>`;
+    if (filtered.length === 0) {
+      tbody.innerHTML = '';
+      empty.classList.remove('hidden');
       return;
     }
 
+    empty.classList.add('hidden');
     tbody.innerHTML = filtered.map(p => {
-      const elo = Math.round(p.elo ?? 1200);
-      const wins = Number(p.wins ?? 0);
-      const losses = Number(p.losses ?? 0);
-      const total = wins + losses;
-      const winRate = total > 0 ? Math.round((wins / total) * 100) + "%" : "—";
-      const tier = getTierInfo(elo);
-      const rankClass = p.globalRank === 1 ? "rank-1" : p.globalRank === 2 ? "rank-2" : p.globalRank === 3 ? "rank-3" : "";
-
+      const total = (p.wins || 0) + (p.losses || 0);
+      const winRate = total > 0 ? Math.round((p.wins / total) * 100) + '%' : '—';
+      const rankCls = p.rank === 1 ? 'rank-1' : p.rank === 2 ? 'rank-2' : p.rank === 3 ? 'rank-3' : '';
       return `
         <tr>
-          <td class="rank-num ${rankClass}">#${String(p.globalRank).padStart(2, "0")}</td>
+          <td class="rank-cell ${rankCls}">#${String(p.rank).padStart(2, '0')}</td>
           <td class="runner-name">${escapeHtml(p.name)}</td>
-          <td class="elo-val">${elo}</td>
-          <td class="record-val"><span class="w-count">${wins}W</span> - <span class="l-count">${losses}L</span></td>
-          <td class="record-val">${winRate}</td>
-          <td><span class="tier-badge ${tier.cls}">${tier.label}</span></td>
+          <td><span class="tier-pill ${p.tier.cls}" style="cursor:default">${p.tier.label}</span></td>
+          <td class="elo-badge">${Math.round(p.elo)}</td>
+          <td class="record-mono"><span class="w-num">${p.wins || 0}W</span> - <span class="l-num">${p.losses || 0}L</span></td>
+          <td class="record-mono">${winRate}</td>
         </tr>
       `;
-    }).join("");
+    }).join('');
   }
 
   function renderMatches() {
-    const container = document.getElementById("matchList");
-    const matches = state.matches || [];
+    const list = document.getElementById('matchList');
+    const empty = document.getElementById('matchesEmpty');
+    const matches = [...(state.matches || [])].reverse();
+    document.getElementById('matchCount').textContent = `${matches.length} ENGAGEMENTS LOGGED`;
 
-    if (!matches.length) {
-      container.innerHTML = `<div class="empty-state">No combat engagements logged yet.</div>`;
+    if (matches.length === 0) {
+      list.innerHTML = '';
+      empty.classList.remove('hidden');
       return;
     }
 
-    container.innerHTML = matches.slice(0, 50).map(m => {
-      const winner = escapeHtml(m.winnerName || m.winner || "Unknown");
-      const loser = escapeHtml(m.loserName || m.loser || "Unknown");
-      const delta = m.delta != null ? ` (${m.delta >= 0 ? "+" : ""}${Math.round(m.delta)} ELO)` : "";
-      const time = m.timestamp ? new Date(m.timestamp).toLocaleString() : "";
-
+    empty.classList.add('hidden');
+    list.innerHTML = matches.slice(0, 50).map(m => {
+      const deltaStr = m.delta ? ` (+${m.delta} / -${m.delta} ELO)` : '';
+      const timeStr = m.timestamp ? new Date(m.timestamp).toLocaleDateString() : 'LOGGED';
       return `
-        <div class="match-item">
-          <div class="match-players">
-            <span class="winner-tag">${winner}</span>
-            <span class="elim-tag">ELIMINATED</span>
-            <span>${loser}</span>
+        <div class="match-card">
+          <div>
+            <span class="match-winner">${escapeHtml(m.winner)}</span>
+            <span class="match-tag">ELIMINATED</span>
+            <span class="match-loser">${escapeHtml(m.loser)}</span>
           </div>
-          <div class="match-meta">${escapeHtml(delta)} ${time ? "· " + escapeHtml(time) : ""}</div>
+          <div class="match-meta">${timeStr}${deltaStr}</div>
         </div>
       `;
-    }).join("");
+    }).join('');
   }
 
-  function renderTournament() {
-    const container = document.getElementById("bracketContainer");
-    const t = state.tournament;
+  function renderBracket() {
+    const container = document.getElementById('bracketContainer');
+    const empty = document.getElementById('bracketEmpty');
+    const status = document.getElementById('bracketStatus');
 
-    if (!t || !Array.isArray(t.rounds) || !t.rounds.length) {
-      container.innerHTML = `<div class="empty-state">No active elimination tournament bracket in telemetry.</div>`;
+    if (!state.bracket || !Array.isArray(state.bracket.rounds) || state.bracket.rounds.length === 0) {
+      container.innerHTML = '';
+      empty.classList.remove('hidden');
+      status.textContent = 'STANDBY';
       return;
     }
 
-    container.innerHTML = `
-      <div class="bracket-grid">
-        ${t.rounds.map((round, rIdx) => `
-          <div class="round-col">
-            <div class="round-title">Round ${rIdx + 1}${rIdx === t.rounds.length - 1 ? " // Finals" : ""}</div>
-            ${(round || []).map(match => {
-              const p1 = match.p1 ? escapeHtml(match.p1.name || match.p1) : "TBD";
-              const p2 = match.p2 ? escapeHtml(match.p2.name || match.p2) : "BYE";
-              const w = match.winner ? (match.winner.name || match.winner) : null;
-              return `
-                <div class="bracket-match">
-                  <div class="bracket-slot ${w && w === (match.p1?.name || match.p1) ? "bracket-winner" : ""}">
-                    <span>${p1}</span>
-                    <span>${w && w === (match.p1?.name || match.p1) ? "WIN" : ""}</span>
-                  </div>
-                  <div class="bracket-slot ${w && w === (match.p2?.name || match.p2) ? "bracket-winner" : ""}">
-                    <span>${p2}</span>
-                    <span>${w && w === (match.p2?.name || match.p2) ? "WIN" : ""}</span>
-                  </div>
-                </div>
-              `;
-            }).join("")}
+    empty.classList.add('hidden');
+    status.textContent = `${state.bracket.rounds.length} ROUNDS ACTIVE`;
+
+    container.innerHTML = state.bracket.rounds.map((round, rIdx) => {
+      const roundName = rIdx === state.bracket.rounds.length - 1 ? 'FINAL // APEX' : `ROUND 0${rIdx + 1}`;
+      const matchesHtml = round.map(m => {
+        const p1 = m.p1 || 'TBD';
+        const p2 = m.p2 || 'BYE';
+        const p1Win = m.winner && m.winner === p1 ? 'b-win' : '';
+        const p2Win = m.winner && m.winner === p2 ? 'b-win' : '';
+        return `
+          <div class="bracket-match">
+            <div class="b-slot ${p1Win}"><span>${escapeHtml(p1)}</span><span>${p1Win ? 'WIN' : ''}</span></div>
+            <div class="b-slot ${p2Win}"><span>${escapeHtml(p2)}</span><span>${p2Win ? 'WIN' : ''}</span></div>
           </div>
-        `).join("")}
-      </div>
-    `;
+        `;
+      }).join('');
+
+      return `
+        <div class="bracket-round">
+          <div class="round-title">${roundName}</div>
+          ${matchesHtml}
+        </div>
+      `;
+    }).join('');
   }
 
   function renderAll() {
     renderStandings();
     renderMatches();
-    renderTournament();
-  }
-
-  async function loadTelemetry() {
-    const statusEl = document.getElementById("syncStatus");
-    try {
-      const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      state.players = Array.isArray(data.players) ? data.players : [];
-      state.matches = Array.isArray(data.matches) ? data.matches : [];
-      state.tournament = data.tournament || null;
-      statusEl.textContent = "UPLINK: LIVE // DATA.JSON SYNCED";
-      statusEl.style.color = "var(--volt)";
-    } catch (err) {
-      statusEl.textContent = "UPLINK: STANDBY (NO DATA.JSON)";
-      statusEl.style.color = "var(--muted)";
-    }
-    renderAll();
+    renderBracket();
   }
 
   // Tab switching
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      ['standings', 'matches', 'tournaments'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
+      });
     });
   });
 
-  // Tier filters
-  document.querySelectorAll(".tier-chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll(".tier-chip").forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
-      activeTier = chip.dataset.tier;
+  // Tier filter clicks
+  document.querySelectorAll('#tierFilters .tier-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('#tierFilters .tier-pill').forEach(p => p.classList.remove('active-filter'));
+      pill.classList.add('active-filter');
+      activeTierFilter = pill.dataset.tier;
       renderStandings();
     });
   });
 
-  // Search
-  document.getElementById("searchInput").addEventListener("input", e => {
-    searchQuery = e.target.value;
-    renderStandings();
-  });
+  document.getElementById('searchInput').addEventListener('input', renderStandings);
+
+  async function loadTelemetry() {
+    const badge = document.getElementById('syncStatus');
+    try {
+      const res = await fetch('data.json?t=' + Date.now());
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      state.players = Array.isArray(data.players) ? data.players : [];
+      state.matches = Array.isArray(data.matches) ? data.matches : [];
+      state.bracket = data.bracket || null;
+      badge.textContent = 'UPLINK: ONLINE (DATA.JSON)';
+      badge.style.color = '#DCFF00';
+    } catch (err) {
+      const fallback = localStorage.getItem('elo_ladder_state_v3');
+      if (fallback) {
+        try {
+          const parsed = JSON.parse(fallback);
+          state.players = parsed.players || [];
+          state.matches = parsed.matches || [];
+          state.bracket = parsed.bracket || null;
+          badge.textContent = 'UPLINK: LOCAL CACHE';
+        } catch (e) {}
+      } else {
+        badge.textContent = 'UPLINK: AWAITING DATA.JSON';
+        badge.style.color = '#FFB800';
+      }
+    }
+    renderAll();
+  }
 
   loadTelemetry();
 </script>
