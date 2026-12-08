@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1v1 Runners League // Public Telemetry</title>
+  <title>1v1 Runners League // Live Telemetry Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-void: #050709;
-      --bg-panel: rgba(11, 15, 20, 0.88);
-      --bg-panel-solid: #0b0f14;
-      --bg-card: rgba(16, 22, 29, 0.92);
-      --bg-hover: rgba(24, 33, 43, 0.95);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --bg-surface: rgba(11, 15, 20, 0.88);
+      --bg-panel: rgba(15, 21, 28, 0.92);
+      --bg-elevated: rgba(21, 29, 38, 0.95);
+      --border-dim: rgba(255, 255, 255, 0.08);
       --border-bright: rgba(220, 255, 0, 0.35);
       --accent-volt: #DCFF00;
-      --accent-volt-dim: rgba(220, 255, 0, 0.14);
+      --accent-volt-dim: rgba(220, 255, 0, 0.12);
       --accent-cyan: #00F0FF;
-      --accent-cyan-dim: rgba(0, 240, 255, 0.14);
+      --accent-cyan-dim: rgba(0, 240, 255, 0.12);
       --accent-red: #FF3355;
       --accent-red-dim: rgba(255, 51, 85, 0.14);
-      --accent-amber: #FFB800;
-      --text-main: #F1F5F9;
-      --text-muted: #94A3B8;
-      --text-dim: #64748B;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace;
+      --text-main: #F2F5F8;
+      --text-muted: #8B97A5;
+      --text-dim: #54606E;
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
     * {
@@ -38,134 +40,114 @@
       color: var(--text-main);
       font-family: var(--font-sans);
       min-height: 100vh;
-      line-height: 1.5;
       overflow-x: hidden;
       position: relative;
+      line-height: 1.5;
     }
 
-    /* Simple Marathon-Themed Atmospheric Background */
-    .bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(220, 255, 0, 0.07) 0%, transparent 42%),
-        radial-gradient(circle at 85% 88%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
-        linear-gradient(180deg, #050709 0%, #070b10 50%, #040608 100%);
-    }
-
-    .bg-wallpaper {
+    .marathon-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(220, 255, 0, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(0, 240, 255, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+    }
+
+    .marathon-wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
       background-image: url('bg.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.14;
-      filter: grayscale(40%) contrast(115%);
+      opacity: 0.16;
+      filter: contrast(1.1) saturate(0.9);
       pointer-events: none;
     }
 
-    .bg-grid {
+    .hud-corners::before,
+    .hud-corners::after {
+      content: "";
       position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 25%, transparent 95%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 25%, transparent 95%);
-      pointer-events: none;
-    }
-
-    /* Corner HUD Registration Brackets */
-    .hud-corner {
-      position: fixed;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-color: rgba(220, 255, 0, 0.35);
       border-style: solid;
       pointer-events: none;
-      z-index: 10;
+      z-index: 50;
     }
-    .hud-tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
-    .hud-tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
-    .hud-bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
-    .hud-br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+    .hud-corners::before {
+      top: 14px;
+      left: 14px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .hud-corners::after {
+      bottom: 14px;
+      right: 14px;
+      border-width: 0 2px 2px 0;
+    }
 
     .container {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 28px 20px 64px;
     }
 
     /* Header */
     header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      border-left: 4px solid var(--accent-volt);
+      padding: 22px 26px;
+      margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 24px;
-      position: relative;
+      align-items: center;
+      gap: 18px;
+      backdrop-filter: blur(10px);
     }
 
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 140px;
-      height: 2px;
-      background: var(--accent-volt);
-    }
-
-    .brand-tag {
+    .brand-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
       color: var(--accent-volt);
-      display: inline-flex;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       background: var(--accent-volt);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-volt);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      box-shadow: 0 0 10px var(--accent-volt);
+      display: inline-block;
     }
 
     h1 {
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #FFFFFF;
       line-height: 1.1;
+      color: var(--text-main);
     }
 
-    .subtitle {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .header-actions {
+    .header-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -174,42 +156,37 @@
 
     .status-pill {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 7px 12px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dim);
       color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      letter-spacing: 0.06em;
     }
 
     .status-pill strong {
       color: var(--accent-cyan);
-      font-weight: 600;
     }
 
     .btn-ghost {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
+      padding: 7px 12px;
+      background: rgba(220, 255, 0, 0.06);
+      border: 1px solid rgba(220, 255, 0, 0.3);
+      color: var(--accent-volt);
+      cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 7px 12px;
-      background: rgba(220, 255, 0, 0.08);
-      color: var(--accent-volt);
-      border: 1px solid rgba(220, 255, 0, 0.3);
-      border-radius: 4px;
-      cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(220, 255, 0, 0.18);
-      border-color: var(--accent-volt);
+      background: var(--accent-volt);
+      color: #050709;
     }
 
-    /* KPI Strip */
+    /* KPI Bar */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -219,33 +196,34 @@
 
     .kpi-card {
       background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-volt);
-      border-radius: 4px;
-      padding: 14px 16px;
-      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-dim);
+      padding: 16px 18px;
+      position: relative;
     }
-
-    .kpi-card.cyan { border-left-color: var(--accent-cyan); }
 
     .kpi-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 1.45rem;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
     }
 
+    .kpi-value.volt { color: var(--accent-volt); }
+    .kpi-value.cyan { color: var(--accent-cyan); }
+
     .kpi-sub {
-      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--text-dim);
       margin-top: 2px;
     }
@@ -256,35 +234,34 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-dim);
       padding-bottom: 12px;
     }
 
     .tab-btn {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 10px 16px;
+      padding: 10px 18px;
       background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
       color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .tab-btn:hover {
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-main);
     }
 
     .tab-btn.active {
       background: var(--accent-volt);
-      color: #050709;
       border-color: var(--accent-volt);
-      box-shadow: 0 0 18px rgba(220, 255, 0, 0.22);
+      color: #050709;
+      font-weight: 700;
     }
 
     .tab-panel {
@@ -295,73 +272,62 @@
       display: block;
     }
 
-    /* Filter Bar */
-    .controls-bar {
+    /* Controls & Filters */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       margin-bottom: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 14px 16px;
     }
 
     .search-input {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
       color: var(--text-main);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       padding: 9px 14px;
-      border-radius: 4px;
-      min-width: 250px;
+      min-width: 240px;
       outline: none;
-      transition: border-color 0.15s;
     }
 
     .search-input:focus {
       border-color: var(--accent-volt);
     }
 
-    .tier-filters {
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .filter-chip {
+    .filter-pill {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
+      font-size: 0.72rem;
       padding: 6px 10px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
       color: var(--text-muted);
-      border-radius: 3px;
       cursor: pointer;
-      transition: all 0.15s;
+      text-transform: uppercase;
     }
 
-    .filter-chip:hover {
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .filter-chip.active {
-      background: var(--accent-volt-dim);
-      color: var(--accent-volt);
+    .filter-pill.active,
+    .filter-pill:hover {
       border-color: var(--accent-volt);
+      color: var(--accent-volt);
+      background: var(--accent-volt-dim);
     }
 
-    /* Tables & Panels */
-    .panel-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-    }
-
+    /* Standings Table */
     .table-wrap {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
       overflow-x: auto;
     }
 
@@ -373,127 +339,147 @@
 
     th {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--text-muted);
-      background: rgba(7, 10, 14, 0.9);
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 9, 0.7);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-dim);
       white-space: nowrap;
     }
 
     td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.92rem;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-dim);
+      font-size: 0.94rem;
       vertical-align: middle;
     }
 
-    tr:last-child td {
-      border-bottom: none;
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.025);
     }
 
-    tbody tr:hover {
-      background: var(--bg-hover);
-    }
-
-    .rank-num {
+    .rank-badge {
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dim);
       color: var(--text-muted);
     }
 
-    .rank-1 { color: var(--accent-volt); text-shadow: 0 0 10px rgba(220, 255, 0, 0.4); }
-    .rank-2 { color: var(--accent-cyan); }
-    .rank-3 { color: #E2E8F0; }
-
-    .runner-name {
-      font-weight: 700;
-      color: #FFFFFF;
-      letter-spacing: 0.01em;
+    .rank-1 {
+      background: rgba(220, 255, 0, 0.16);
+      border-color: var(--accent-volt);
+      color: var(--accent-volt);
     }
 
-    .elo-val {
+    .rank-2 {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .rank-3 {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .runner-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+    }
+
+    .tier-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border: 1px solid;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .tier-arachne {
+      color: #FF4D6D;
+      border-color: rgba(255, 77, 109, 0.45);
+      background: rgba(255, 77, 109, 0.1);
+    }
+
+    .tier-mida {
+      color: var(--accent-volt);
+      border-color: rgba(220, 255, 0, 0.45);
+      background: rgba(220, 255, 0, 0.1);
+    }
+
+    .tier-traxus {
+      color: var(--accent-cyan);
+      border-color: rgba(0, 240, 255, 0.4);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .tier-cyac {
+      color: #A78BFA;
+      border-color: rgba(167, 139, 250, 0.4);
+      background: rgba(167, 139, 250, 0.08);
+    }
+
+    .tier-uesc {
+      color: #FBBF24;
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .tier-stray {
+      color: var(--text-muted);
+      border-color: var(--border-dim);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .elo-cell {
       font-family: var(--font-mono);
       font-weight: 700;
       font-size: 1rem;
       color: var(--accent-volt);
     }
 
-    .record-mono {
+    .record-cell {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-main);
+      font-size: 0.86rem;
     }
 
-    /* Tier Badges */
-    .tier-badge {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 3px;
-      display: inline-block;
-      white-space: nowrap;
-    }
-
-    .tier-prime {
-      background: rgba(220, 255, 0, 0.16);
-      color: var(--accent-volt);
-      border: 1px solid rgba(220, 255, 0, 0.5);
-    }
-    .tier-vanguard {
-      background: rgba(0, 240, 255, 0.14);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(0, 240, 255, 0.45);
-    }
-    .tier-operative {
-      background: rgba(168, 85, 247, 0.15);
-      color: #D8B4FE;
-      border: 1px solid rgba(168, 85, 247, 0.4);
-    }
-    .tier-runner {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7DD3FC;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    .tier-recruit {
-      background: rgba(255, 184, 0, 0.14);
-      color: #FCD34D;
-      border: 1px solid rgba(255, 184, 0, 0.35);
-    }
-    .tier-stray {
-      background: rgba(148, 163, 184, 0.12);
-      color: #94A3B8;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-    }
+    .win-txt { color: var(--accent-volt); }
+    .loss-txt { color: var(--accent-red); }
 
     /* Combat Telemetry Feed */
     .telemetry-list {
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
 
-    .telemetry-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
+    .match-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background 0.15s;
-    }
-
-    .telemetry-row:last-child {
-      border-bottom: none;
-    }
-
-    .telemetry-row:hover {
-      background: var(--bg-hover);
+      gap: 12px;
     }
 
     .match-main {
@@ -501,208 +487,281 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+      font-size: 0.96rem;
     }
 
-    .tag-win {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
+    .match-winner {
+      font-family: var(--font-display);
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 3px;
-      background: var(--accent-volt-dim);
+      font-size: 1.05rem;
       color: var(--accent-volt);
-      border: 1px solid rgba(220, 255, 0, 0.35);
     }
 
-    .tag-loss {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 3px;
-      background: var(--accent-red-dim);
-      color: var(--accent-red);
-      border: 1px solid rgba(255, 51, 85, 0.35);
+    .match-loser {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
     }
 
-    .tag-mode {
+    .match-vs {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 3px;
-      background: var(--accent-cyan-dim);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-    }
-
-    .vs-sep {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-dim);
       text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--border-dim);
     }
 
-    .elo-after {
+    .delta-pos {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
+      color: var(--accent-volt);
+      background: var(--accent-volt-dim);
+      padding: 2px 6px;
+    }
+
+    .delta-neg {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-red);
+      background: var(--accent-red-dim);
+      padding: 2px 6px;
+    }
+
+    .match-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
-    .telemetry-meta {
-      text-align: right;
-      font-family: var(--font-mono);
+    .mode-tag {
+      padding: 3px 8px;
+      background: var(--accent-cyan-dim);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--accent-cyan);
+      text-transform: uppercase;
     }
 
-    .delta-pill {
-      font-size: 0.8rem;
+    /* Tournament Bracket */
+    .bracket-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bracket-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--accent-volt);
     }
 
-    .match-time {
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      margin-top: 2px;
+    .bracket-scroll {
+      overflow-x: auto;
+      padding-bottom: 14px;
     }
 
-    /* Tournament Bracket View */
-    .bracket-wrap {
+    .bracket-grid {
       display: flex;
-      gap: 24px;
-      overflow-x: auto;
-      padding: 20px;
+      gap: 28px;
+      align-items: stretch;
+      min-width: max-content;
     }
 
     .bracket-round {
-      min-width: 250px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      min-width: 270px;
     }
 
     .round-title {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent-cyan);
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      text-align: center;
     }
 
-    .match-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      overflow: hidden;
+    .round-matches {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      flex: 1;
+      gap: 16px;
     }
 
-    .match-slot {
+    .b-match {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      position: relative;
+    }
+
+    .b-match.completed {
+      border-left: 3px solid var(--accent-volt);
+    }
+
+    .b-match-head {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      padding: 5px 10px;
+      background: rgba(5, 7, 9, 0.55);
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .b-slot {
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 12px;
-      font-size: 0.86rem;
-      border-bottom: 1px solid var(--border-subtle);
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      border-bottom: 1px solid var(--border-dim);
     }
 
-    .match-slot:last-child {
+    .b-slot:last-child {
       border-bottom: none;
     }
 
-    .match-slot.winner {
-      background: rgba(220, 255, 0, 0.1);
+    .b-slot.winner {
+      background: rgba(220, 255, 0, 0.09);
       color: var(--accent-volt);
       font-weight: 700;
     }
 
-    .slot-seed {
+    .b-slot.loser {
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .b-slot.tbd {
+      color: var(--text-dim);
+      font-style: italic;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .b-seed {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-dim);
       margin-right: 6px;
     }
 
+    .b-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      background: var(--accent-volt);
+      color: #050709;
+      font-weight: 700;
+    }
+
+    .champion-banner {
+      margin-top: 18px;
+      background: linear-gradient(90deg, rgba(220, 255, 0, 0.14), rgba(0, 240, 255, 0.08));
+      border: 1px solid var(--accent-volt);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .empty-state {
-      padding: 42px 20px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--border-dim);
+      padding: 40px 20px;
       text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
       color: var(--text-muted);
-    }
-
-    .banner-notice {
-      background: rgba(255, 184, 0, 0.1);
-      border: 1px solid rgba(255, 184, 0, 0.35);
-      color: #FCD34D;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 10px 14px;
-      border-radius: 4px;
-      margin-bottom: 18px;
-      display: none;
+      font-size: 0.86rem;
     }
 
-    @media (max-width: 680px) {
-      .telemetry-row {
-        grid-template-columns: 1fr;
-      }
-      .telemetry-meta {
-        text-align: left;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
+    .tier-legend {
+      margin-top: 22px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tier-legend-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-right: 6px;
     }
   </style>
 </head>
-<body>
-  <div class="bg-layer"></div>
-  <div class="bg-wallpaper"></div>
-  <div class="bg-grid"></div>
-  <div class="hud-corner hud-tl"></div>
-  <div class="hud-corner hud-tr"></div>
-  <div class="hud-corner hud-bl"></div>
-  <div class="hud-corner hud-br"></div>
+<body class="hud-corners">
+  <div class="marathon-wallpaper"></div>
+  <div class="marathon-bg"></div>
 
   <div class="container">
     <header>
       <div>
-        <div class="brand-tag"><span class="pulse-dot"></span> UESC TELEMETRY UPLINK // READ-ONLY</div>
+        <div class="brand-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>TAU CETI IV // LIVE TELEMETRY UPLINK</span>
+        </div>
         <h1>1v1 Runners League</h1>
-        <div class="subtitle">Official Live Standings, Combat Telemetry &amp; Bracket Feed</div>
       </div>
-      <div class="header-actions">
-        <div class="status-pill" id="syncStatus">SYNC: <strong>CONNECTING...</strong></div>
-        <button class="btn-ghost" id="loadFileBtn" title="Load an exported data.json file manually">Load data.json</button>
-        <input type="file" id="fileInput" accept=".json,application/json" style="display:none" />
+      <div class="header-meta">
+        <div class="status-pill" id="syncStatus">SOURCE: <strong>DATA.JSON</strong></div>
+        <div class="status-pill" id="lastUpdated">UPDATED: <strong>--</strong></div>
+        <label class="btn-ghost" for="jsonFileInput">Load data.json</label>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
       </div>
     </header>
-
-    <div class="banner-notice" id="noticeBanner"></div>
 
     <!-- KPI Summary -->
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Active Runners</div>
         <div class="kpi-value" id="kpiRunners">0</div>
-        <div class="kpi-sub">Registered in league</div>
-      </div>
-      <div class="kpi-card cyan">
-        <div class="kpi-label">Combat Engagements</div>
-        <div class="kpi-value" id="kpiMatches">0</div>
-        <div class="kpi-sub">Verified 1v1 telemetry logs</div>
+        <div class="kpi-sub">Registered 1v1 Callsigns</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Apex Rating</div>
-        <div class="kpi-value" id="kpiTopElo">1200</div>
-        <div class="kpi-sub" id="kpiLeader">Awaiting deployment</div>
+        <div class="kpi-label">Apex Runner</div>
+        <div class="kpi-value volt" id="kpiTopRunner">--</div>
+        <div class="kpi-sub" id="kpiTopElo">Rating: --</div>
       </div>
-      <div class="kpi-card cyan">
-        <div class="kpi-label">Base Calibration</div>
-        <div class="kpi-value" id="kpiKFactor">K-32</div>
-        <div class="kpi-sub">Starting Elo: 1200</div>
+      <div class="kpi-card">
+        <div class="kpi-label">Logged Engagements</div>
+        <div class="kpi-value cyan" id="kpiMatches">0</div>
+        <div class="kpi-sub">Verified 1v1 Combat Logs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tournament Status</div>
+        <div class="kpi-value" id="kpiTourney">STANDBY</div>
+        <div class="kpi-sub" id="kpiTourneySub">No Active Bracket</div>
       </div>
     </section>
 
@@ -710,443 +769,627 @@
     <nav class="nav-tabs">
       <button class="tab-btn active" data-tab="standings">01 // Rank Standings</button>
       <button class="tab-btn" data-tab="telemetry">02 // Combat Telemetry</button>
-      <button class="tab-btn" data-tab="tournaments">03 // Tournaments</button>
+      <button class="tab-btn" data-tab="tournament">03 // Tournament Bracket</button>
     </nav>
 
-    <!-- TAB 1: RANK STANDINGS -->
-    <section class="tab-panel active" id="tab-standings">
-      <div class="controls-bar">
-        <input type="text" class="search-input" id="runnerSearch" placeholder="Search runner callsign..." />
-        <div class="tier-filters" id="tierFilters">
-          <button class="filter-chip active" data-tier="ALL">All Tiers</button>
-          <button class="filter-chip" data-tier="PRIME // ARACHNE">Prime // Arachne</button>
-          <button class="filter-chip" data-tier="VANGUARD // MIDA">Vanguard // MIDA</button>
-          <button class="filter-chip" data-tier="OPERATIVE // TRAXUS">Operative // Traxus</button>
-          <button class="filter-chip" data-tier="RUNNER // CYAC">Runner // CYAC</button>
-          <button class="filter-chip" data-tier="RECRUIT // UESC">Recruit // UESC</button>
-          <button class="filter-chip" data-tier="STRAY // SHELL">Stray // Shell</button>
+    <!-- TAB 1: STANDINGS -->
+    <section id="tab-standings" class="tab-panel active">
+      <div class="toolbar">
+        <input type="text" id="runnerSearch" class="search-input" placeholder="Search runner callsign..." />
+        <div class="filter-pills" id="tierFilters">
+          <button class="filter-pill active" data-tier="ALL">All Tiers</button>
+          <button class="filter-pill" data-tier="ARACHNE">Prime // Arachne</button>
+          <button class="filter-pill" data-tier="MIDA">Vanguard // MIDA</button>
+          <button class="filter-pill" data-tier="TRAXUS">Operative // Traxus</button>
+          <button class="filter-pill" data-tier="CYAC">Runner // CYAC</button>
+          <button class="filter-pill" data-tier="UESC">Recruit // UESC</button>
+          <button class="filter-pill" data-tier="STRAY">Stray // Shell</button>
         </div>
       </div>
 
-      <div class="panel-box">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Runner Callsign</th>
-                <th>Faction Tier</th>
-                <th>Rating (Elo)</th>
-                <th>Record (W-L)</th>
-                <th>Win Rate</th>
-              </tr>
-            </thead>
-            <tbody id="standingsBody">
-              <tr><td colspan="6" class="empty-state">Awaiting telemetry data...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:74px;">Rank</th>
+              <th>Runner Callsign</th>
+              <th>Faction Tier</th>
+              <th>Elo Rating</th>
+              <th>Record (W-L)</th>
+              <th>Win Rate</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody">
+            <tr><td colspan="6" class="empty-state">Initializing telemetry uplink...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tier-legend">
+        <span class="tier-legend-title">Classification Cutoffs:</span>
+        <span class="tier-badge tier-arachne">PRIME // ARACHNE (1450+)</span>
+        <span class="tier-badge tier-mida">VANGUARD // MIDA (1350+)</span>
+        <span class="tier-badge tier-traxus">OPERATIVE // TRAXUS (1250+)</span>
+        <span class="tier-badge tier-cyac">RUNNER // CYAC (1150+)</span>
+        <span class="tier-badge tier-uesc">RECRUIT // UESC (1050+)</span>
+        <span class="tier-badge tier-stray">STRAY // SHELL (&lt;1050)</span>
       </div>
     </section>
 
     <!-- TAB 2: COMBAT TELEMETRY -->
-    <section class="tab-panel" id="tab-telemetry">
-      <div class="controls-bar">
-        <input type="text" class="search-input" id="telemetrySearch" placeholder="Filter telemetry by callsign..." />
-        <div class="status-pill">LOGGED ENGAGEMENTS: <strong id="telemetryCount">0</strong></div>
+    <section id="tab-telemetry" class="tab-panel">
+      <div class="toolbar">
+        <input type="text" id="matchSearch" class="search-input" placeholder="Filter telemetry by callsign..." />
+        <div class="status-pill" id="matchCountPill">SHOWING <strong>0</strong> ENGAGEMENTS</div>
       </div>
-      <div class="panel-box">
-        <div class="telemetry-list" id="telemetryList">
-          <div class="empty-state">No combat engagements recorded yet.</div>
-        </div>
+      <div id="telemetryFeed" class="telemetry-list">
+        <div class="empty-state">No combat telemetry recorded yet.</div>
       </div>
     </section>
 
-    <!-- TAB 3: TOURNAMENTS -->
-    <section class="tab-panel" id="tab-tournaments">
-      <div class="panel-box" id="tournamentContainer">
-        <div class="empty-state">No active tournament bracket synced.</div>
+    <!-- TAB 3: TOURNAMENT BRACKET -->
+    <section id="tab-tournament" class="tab-panel">
+      <div id="tournamentContainer">
+        <div class="empty-state">No tournament bracket active in current telemetry feed.</div>
       </div>
     </section>
   </div>
 
   <script>
-    let leagueData = {
+    let appState = {
       players: [],
       matches: [],
       tournament: null,
-      kFactor: 32,
-      exportedAt: null
+      updatedAt: null
     };
 
-    let selectedTier = 'ALL';
+    let selectedTier = "ALL";
 
     function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
+      if (str === null || str === undefined) return "";
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
     function getTierInfo(elo) {
       const rating = Number(elo) || 1200;
-      if (rating >= 1450) return { label: 'PRIME // ARACHNE', cls: 'tier-prime' };
-      if (rating >= 1350) return { label: 'VANGUARD // MIDA', cls: 'tier-vanguard' };
-      if (rating >= 1250) return { label: 'OPERATIVE // TRAXUS', cls: 'tier-operative' };
-      if (rating >= 1150) return { label: 'RUNNER // CYAC', cls: 'tier-runner' };
-      if (rating >= 1050) return { label: 'RECRUIT // UESC', cls: 'tier-recruit' };
-      return { label: 'STRAY // SHELL', cls: 'tier-stray' };
+      if (rating >= 1450) return { key: "ARACHNE", label: "PRIME // ARACHNE", cls: "tier-arachne" };
+      if (rating >= 1350) return { key: "MIDA", label: "VANGUARD // MIDA", cls: "tier-mida" };
+      if (rating >= 1250) return { key: "TRAXUS", label: "OPERATIVE // TRAXUS", cls: "tier-traxus" };
+      if (rating >= 1150) return { key: "CYAC", label: "RUNNER // CYAC", cls: "tier-cyac" };
+      if (rating >= 1050) return { key: "UESC", label: "RECRUIT // UESC", cls: "tier-uesc" };
+      return { key: "STRAY", label: "STRAY // SHELL", cls: "tier-stray" };
     }
 
-    function formatTimestamp(raw) {
-      if (!raw) return 'LOGGED';
-      if (typeof raw === 'number') {
-        const d = new Date(raw);
-        return isNaN(d.getTime()) ? String(raw) : d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    function buildPlayerLookup(players) {
+      const map = new Map();
+      (players || []).forEach(p => {
+        if (!p) return;
+        const name = p.name || p.callsign || p.username || p.playerName || "Unknown Runner";
+        if (p.id !== undefined && p.id !== null) map.set(String(p.id), name);
+        map.set(name.toLowerCase(), name);
+      });
+      return map;
+    }
+
+    // Universally resolves any player slot reference (object, string name, player ID, seed wrapper, or null/BYE)
+    function resolveParticipant(slot, playerMap) {
+      if (slot === null || slot === undefined || slot === "") {
+        return { name: "TBD", seed: null, isBye: false, isTbd: true };
       }
-      const parsed = new Date(raw);
-      if (!isNaN(parsed.getTime()) && String(raw).includes('-')) {
-        return parsed.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      if (typeof slot === "string") {
+        const trimmed = slot.trim();
+        if (!trimmed || trimmed.toUpperCase() === "TBD") {
+          return { name: "TBD", seed: null, isBye: false, isTbd: true };
+        }
+        if (trimmed.toUpperCase() === "BYE") {
+          return { name: "BYE", seed: null, isBye: true, isTbd: false };
+        }
+        const resolved = playerMap.get(trimmed) || playerMap.get(trimmed.toLowerCase()) || trimmed;
+        return { name: resolved, seed: null, isBye: false, isTbd: false };
       }
-      return String(raw);
+
+      if (typeof slot === "number") {
+        const resolved = playerMap.get(String(slot)) || `Runner #${slot}`;
+        return { name: resolved, seed: null, isBye: false, isTbd: false };
+      }
+
+      if (typeof slot === "object") {
+        if (slot.isBye || slot.bye === true) {
+          return { name: "BYE", seed: slot.seed ?? null, isBye: true, isTbd: false };
+        }
+
+        // Check nested player object if present (e.g., { seed: 1, player: { id, name } })
+        const nested = slot.player && typeof slot.player === "object" ? slot.player : null;
+        const rawId = slot.id ?? slot.playerId ?? slot.runnerId ?? (nested ? (nested.id ?? nested.playerId) : null);
+        const rawName =
+          slot.name ??
+          slot.callsign ??
+          slot.username ??
+          slot.playerName ??
+          (typeof slot.player === "string" ? slot.player : null) ??
+          (nested ? (nested.name ?? nested.callsign ?? nested.username) : null);
+
+        const seed = slot.seed ?? (nested ? nested.seed : null);
+
+        if (rawName && typeof rawName === "string") {
+          const clean = rawName.trim();
+          if (clean.toUpperCase() === "BYE") {
+            return { name: "BYE", seed, isBye: true, isTbd: false };
+          }
+          if (clean.toUpperCase() === "TBD") {
+            return { name: "TBD", seed, isBye: false, isTbd: true };
+          }
+          const mapped = playerMap.get(clean) || playerMap.get(clean.toLowerCase()) || clean;
+          return { name: mapped, seed, isBye: false, isTbd: false };
+        }
+
+        if (rawId !== null && rawId !== undefined && rawId !== "") {
+          const idStr = String(rawId);
+          if (idStr.toUpperCase() === "BYE") {
+            return { name: "BYE", seed, isBye: true, isTbd: false };
+          }
+          const mapped = playerMap.get(idStr) || `Runner #${idStr}`;
+          return { name: mapped, seed, isBye: false, isTbd: false };
+        }
+      }
+
+      return { name: "TBD", seed: null, isBye: false, isTbd: true };
     }
 
     function normalizeData(raw) {
-      const playersRaw = Array.isArray(raw.players)
-        ? raw.players
-        : Array.isArray(raw.runners)
-        ? raw.runners
+      if (!raw || typeof raw !== "object") return;
+
+      // Support both root-level keys and nested state/data wrappers
+      const src = raw.state && typeof raw.state === "object" ? raw.state : raw;
+
+      const rawPlayers = Array.isArray(src.players)
+        ? src.players
+        : Array.isArray(src.runners)
+        ? src.runners
         : [];
 
-      const players = playersRaw.map((p, idx) => ({
-        id: p.id !== undefined ? p.id : `p_${idx}`,
-        name: p.name || p.callsign || p.playerName || `Runner ${idx + 1}`,
+      const players = rawPlayers.map((p, idx) => ({
+        id: p.id !== undefined ? p.id : idx + 1,
+        name: p.name || p.callsign || p.username || `Runner ${idx + 1}`,
         elo: Number(p.elo ?? p.rating ?? 1200),
         wins: Number(p.wins ?? p.w ?? 0),
         losses: Number(p.losses ?? p.l ?? 0)
       }));
 
-      const playerById = {};
-      players.forEach(p => {
-        playerById[String(p.id)] = p.name;
-      });
+      const playerMap = buildPlayerLookup(players);
 
-      const matchesRaw = Array.isArray(raw.matches)
-        ? raw.matches
-        : Array.isArray(raw.history)
-        ? raw.history
-        : Array.isArray(raw.telemetry)
-        ? raw.telemetry
-        : Array.isArray(raw.logs)
-        ? raw.logs
+      const rawMatches = Array.isArray(src.matches)
+        ? src.matches
+        : Array.isArray(src.history)
+        ? src.history
         : [];
 
-      const matches = matchesRaw.map((m, idx) => {
-        const winnerName =
-          m.winnerName ||
-          (typeof m.winner === 'string' && !playerById[m.winner] ? m.winner : null) ||
-          (m.winner && typeof m.winner === 'object' ? m.winner.name : null) ||
-          (m.winnerId !== undefined && playerById[String(m.winnerId)] ? playerById[String(m.winnerId)] : null) ||
-          (m.winner !== undefined && playerById[String(m.winner)] ? playerById[String(m.winner)] : null) ||
-          m.p1Name ||
-          m.player1 ||
-          'Unknown Runner';
+      const matches = rawMatches.map((m, idx) => {
+        const wRaw = m.winnerName ?? m.winner ?? m.winnerId ?? m.p1;
+        const lRaw = m.loserName ?? m.loser ?? m.loserId ?? m.p2;
+        const wInfo = resolveParticipant(wRaw, playerMap);
+        const lInfo = resolveParticipant(lRaw, playerMap);
 
-        const loserName =
-          m.loserName ||
-          (typeof m.loser === 'string' && !playerById[m.loser] ? m.loser : null) ||
-          (m.loser && typeof m.loser === 'object' ? m.loser.name : null) ||
-          (m.loserId !== undefined && playerById[String(m.loserId)] ? playerById[String(m.loserId)] : null) ||
-          (m.loser !== undefined && playerById[String(m.loser)] ? playerById[String(m.loser)] : null) ||
-          m.p2Name ||
-          m.player2 ||
-          'Unknown Opponent';
-
-        // Resolve Elo change accurately regardless of schema field name
-        let winDelta = null;
-        if (m.winnerDelta !== undefined && m.winnerDelta !== null) winDelta = Number(m.winnerDelta);
-        else if (m.eloChange !== undefined && m.eloChange !== null) winDelta = Math.abs(Number(m.eloChange));
-        else if (m.delta !== undefined && m.delta !== null) winDelta = Math.abs(Number(m.delta));
-        else if (m.change !== undefined && m.change !== null) winDelta = Math.abs(Number(m.change));
-        else if (m.points !== undefined && m.points !== null) winDelta = Math.abs(Number(m.points));
-        else if (m.winnerEloAfter !== undefined && m.winnerEloBefore !== undefined) {
-          winDelta = Number(m.winnerEloAfter) - Number(m.winnerEloBefore);
-        } else if (m.winnerNewElo !== undefined && m.winnerOldElo !== undefined) {
-          winDelta = Number(m.winnerNewElo) - Number(m.winnerOldElo);
-        }
-
-        let lossDelta = null;
-        if (m.loserDelta !== undefined && m.loserDelta !== null) lossDelta = Number(m.loserDelta);
-        else if (winDelta !== null && !isNaN(winDelta)) lossDelta = -Math.abs(winDelta);
-
-        const winnerAfter = m.winnerEloAfter ?? m.winnerNewElo ?? m.winnerElo ?? null;
-        const loserAfter = m.loserEloAfter ?? m.loserNewElo ?? m.loserElo ?? null;
-
-        const rawType = m.type || m.source || m.mode || (m.isTournament ? 'TOURNAMENT' : '1V1 LADDER');
-        const timestamp = m.timestamp || m.date || m.createdAt || m.time || '';
+        const rawDelta =
+          m.eloChange ??
+          m.delta ??
+          m.ratingChange ??
+          m.points ??
+          m.winnerDelta ??
+          16;
+        const deltaNum = Math.abs(Number(rawDelta)) || 16;
 
         return {
-          _idx: idx,
-          winnerName,
-          loserName,
-          winDelta: winDelta !== null && !isNaN(winDelta) ? Math.abs(Math.round(winDelta)) : null,
-          lossDelta: lossDelta !== null && !isNaN(lossDelta) ? -Math.abs(Math.round(lossDelta)) : null,
-          winnerAfter: winnerAfter !== null && winnerAfter !== undefined ? Math.round(Number(winnerAfter)) : null,
-          loserAfter: loserAfter !== null && loserAfter !== undefined ? Math.round(Number(loserAfter)) : null,
-          mode: String(rawType).toUpperCase(),
-          timestamp,
-          note: m.note || m.details || ''
+          id: m.id ?? idx + 1,
+          winner: wInfo.name,
+          loser: lInfo.name,
+          delta: deltaNum,
+          winnerNewElo: m.winnerNewElo ?? m.winnerEloAfter ?? null,
+          loserNewElo: m.loserNewElo ?? m.loserEloAfter ?? null,
+          mode: m.mode || m.type || (m.tournament ? "TOURNAMENT" : "1V1 LADDER"),
+          timestamp: m.timestamp || m.date || m.time || ""
         };
       });
 
-      return {
-        players,
-        matches,
-        tournament: raw.tournament || raw.bracket || null,
-        kFactor: Number(raw.kFactor ?? 32),
-        exportedAt: raw.exportedAt || raw.updatedAt || raw.lastUpdated || null
-      };
+      const tournament = src.tournament || src.bracket || null;
+      const updatedAt = raw.exportedAt || raw.updatedAt || src.updatedAt || null;
+
+      appState = { players, matches, tournament, updatedAt };
+    }
+
+    function renderKpis() {
+      const sorted = [...appState.players].sort((a, b) => b.elo - a.elo);
+      document.getElementById("kpiRunners").textContent = sorted.length;
+
+      if (sorted.length > 0) {
+        document.getElementById("kpiTopRunner").textContent = sorted[0].name;
+        document.getElementById("kpiTopElo").textContent = `Rating: ${Math.round(sorted[0].elo)} ELO`;
+      } else {
+        document.getElementById("kpiTopRunner").textContent = "--";
+        document.getElementById("kpiTopElo").textContent = "Rating: --";
+      }
+
+      document.getElementById("kpiMatches").textContent = appState.matches.length;
+
+      const t = appState.tournament;
+      if (t && Array.isArray(t.rounds) && t.rounds.length > 0) {
+        const champ = resolveTournamentChampion(t);
+        if (champ) {
+          document.getElementById("kpiTourney").textContent = "COMPLETE";
+          document.getElementById("kpiTourneySub").textContent = `Champion: ${champ}`;
+        } else {
+          document.getElementById("kpiTourney").textContent = "ACTIVE";
+          document.getElementById("kpiTourneySub").textContent = t.name || `${t.rounds.length}-Round Elimination`;
+        }
+      } else {
+        document.getElementById("kpiTourney").textContent = "STANDBY";
+        document.getElementById("kpiTourneySub").textContent = "No Active Bracket";
+      }
+
+      if (appState.updatedAt) {
+        const dt = new Date(appState.updatedAt);
+        const formatted = isNaN(dt.getTime())
+          ? appState.updatedAt
+          : dt.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+        document.getElementById("lastUpdated").innerHTML = `UPDATED: <strong>${escapeHtml(formatted)}</strong>`;
+      }
+    }
+
+    function renderStandings() {
+      const tbody = document.getElementById("standingsBody");
+      const query = document.getElementById("runnerSearch").value.trim().toLowerCase();
+
+      const sorted = [...appState.players].sort((a, b) => {
+        if (b.elo !== a.elo) return b.elo - a.elo;
+        return b.wins - a.wins;
+      });
+
+      const filtered = sorted
+        .map((p, index) => ({ ...p, rank: index + 1, tier: getTierInfo(p.elo) }))
+        .filter(p => {
+          const matchesQuery = !query || p.name.toLowerCase().includes(query);
+          const matchesTier = selectedTier === "ALL" || p.tier.key === selectedTier;
+          return matchesQuery && matchesTier;
+        });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No runners match the active filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(p => {
+          const totalGames = p.wins + p.losses;
+          const winRate = totalGames > 0 ? ((p.wins / totalGames) * 100).toFixed(1) + "%" : "0.0%";
+          const rankCls = p.rank === 1 ? "rank-1" : p.rank === 2 ? "rank-2" : p.rank === 3 ? "rank-3" : "";
+
+          return `
+            <tr>
+              <td><span class="rank-badge ${rankCls}">#${p.rank}</span></td>
+              <td><span class="runner-name">${escapeHtml(p.name)}</span></td>
+              <td><span class="tier-badge ${p.tier.cls}">${escapeHtml(p.tier.label)}</span></td>
+              <td class="elo-cell">${Math.round(p.elo)}</td>
+              <td class="record-cell"><span class="win-txt">${p.wins}W</span> - <span class="loss-txt">${p.losses}L</span></td>
+              <td class="record-cell">${winRate}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderTelemetry() {
+      const feed = document.getElementById("telemetryFeed");
+      const countPill = document.getElementById("matchCountPill");
+      const query = document.getElementById("matchSearch").value.trim().toLowerCase();
+
+      const ordered = [...appState.matches].reverse();
+      const filtered = ordered.filter(m => {
+        if (!query) return true;
+        return (
+          m.winner.toLowerCase().includes(query) ||
+          m.loser.toLowerCase().includes(query) ||
+          String(m.mode).toLowerCase().includes(query)
+        );
+      });
+
+      countPill.innerHTML = `SHOWING <strong>${filtered.length}</strong> ENGAGEMENTS`;
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<div class="empty-state">No combat telemetry entries found.</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered
+        .map(m => {
+          const wPost = m.winnerNewElo !== null ? ` (${Math.round(m.winnerNewElo)})` : "";
+          const lPost = m.loserNewElo !== null ? ` (${Math.round(m.loserNewElo)})` : "";
+          const timeLabel = m.timestamp ? escapeHtml(m.timestamp) : "VERIFIED LOG";
+
+          return `
+            <div class="match-card">
+              <div class="match-main">
+                <span class="match-winner">${escapeHtml(m.winner)}${escapeHtml(wPost)}</span>
+                <span class="delta-pos">+${m.delta}</span>
+                <span class="match-vs">DEFEATED</span>
+                <span class="match-loser">${escapeHtml(m.loser)}${escapeHtml(lPost)}</span>
+                <span class="delta-neg">-${m.delta}</span>
+              </div>
+              <div class="match-meta">
+                <span class="mode-tag">${escapeHtml(m.mode)}</span>
+                <span>${timeLabel}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function resolveMatchSlots(match, playerMap) {
+      // Extract player 1 & player 2 across all common bracket schemas
+      let raw1 = null;
+      let raw2 = null;
+
+      if (Array.isArray(match.players) && match.players.length >= 2) {
+        raw1 = match.players[0];
+        raw2 = match.players[1];
+      } else if (Array.isArray(match.participants) && match.participants.length >= 2) {
+        raw1 = match.participants[0];
+        raw2 = match.participants[1];
+      } else if (Array.isArray(match.competitors) && match.competitors.length >= 2) {
+        raw1 = match.competitors[0];
+        raw2 = match.competitors[1];
+      } else {
+        raw1 =
+          match.p1 ??
+          match.player1 ??
+          match.runner1 ??
+          match.top ??
+          match.home ??
+          match.a ??
+          (match.player1Id !== undefined ? { id: match.player1Id, name: match.player1Name, seed: match.seed1 } : null) ??
+          (match.p1Id !== undefined ? { id: match.p1Id, name: match.p1Name, seed: match.p1Seed } : null) ??
+          (match.player1Name !== undefined ? { name: match.player1Name, seed: match.seed1 } : null);
+
+        raw2 =
+          match.p2 ??
+          match.player2 ??
+          match.runner2 ??
+          match.bottom ??
+          match.away ??
+          match.b ??
+          (match.player2Id !== undefined ? { id: match.player2Id, name: match.player2Name, seed: match.seed2 } : null) ??
+          (match.p2Id !== undefined ? { id: match.p2Id, name: match.p2Name, seed: match.p2Seed } : null) ??
+          (match.player2Name !== undefined ? { name: match.player2Name, seed: match.seed2 } : null);
+      }
+
+      const slot1 = resolveParticipant(raw1, playerMap);
+      const slot2 = resolveParticipant(raw2, playerMap);
+
+      // Attach explicit seed fields if stored at match level
+      if (slot1.seed === null && (match.seed1 !== undefined || match.p1Seed !== undefined)) {
+        slot1.seed = match.seed1 ?? match.p1Seed;
+      }
+      if (slot2.seed === null && (match.seed2 !== undefined || match.p2Seed !== undefined)) {
+        slot2.seed = match.seed2 ?? match.p2Seed;
+      }
+
+      // Resolve winner index (0, 1, or -1 if unresolved)
+      let winnerIdx = -1;
+      const wRaw = match.winner ?? match.winnerId ?? match.winnerName ?? match.victor;
+
+      if (wRaw !== null && wRaw !== undefined && wRaw !== "") {
+        if (wRaw === 0 || wRaw === "0" || wRaw === "p1" || wRaw === "player1") {
+          winnerIdx = 0;
+        } else if (wRaw === 1 || wRaw === "1" || wRaw === "p2" || wRaw === "player2") {
+          winnerIdx = 1;
+        } else {
+          const wResolved = resolveParticipant(wRaw, playerMap);
+          if (!wResolved.isTbd && !wResolved.isBye) {
+            if (wResolved.name.toLowerCase() === slot1.name.toLowerCase()) winnerIdx = 0;
+            else if (wResolved.name.toLowerCase() === slot2.name.toLowerCase()) winnerIdx = 1;
+          }
+        }
+      } else if (slot1.isBye && !slot2.isBye && !slot2.isTbd) {
+        winnerIdx = 1;
+      } else if (slot2.isBye && !slot1.isBye && !slot1.isTbd) {
+        winnerIdx = 0;
+      }
+
+      return { slot1, slot2, winnerIdx };
+    }
+
+    function resolveTournamentChampion(tournament) {
+      if (!tournament || !Array.isArray(tournament.rounds) || tournament.rounds.length === 0) return null;
+      const playerMap = buildPlayerLookup(appState.players);
+
+      if (tournament.champion) {
+        const c = resolveParticipant(tournament.champion, playerMap);
+        if (!c.isTbd && !c.isBye) return c.name;
+      }
+
+      const finalRound = tournament.rounds[tournament.rounds.length - 1];
+      const finalMatches = Array.isArray(finalRound) ? finalRound : finalRound.matches || [];
+      if (finalMatches.length === 1) {
+        const { slot1, slot2, winnerIdx } = resolveMatchSlots(finalMatches[0], playerMap);
+        if (winnerIdx === 0) return slot1.name;
+        if (winnerIdx === 1) return slot2.name;
+      }
+      return null;
+    }
+
+    function renderTournament() {
+      const container = document.getElementById("tournamentContainer");
+      const t = appState.tournament;
+
+      if (!t || !Array.isArray(t.rounds) || t.rounds.length === 0) {
+        container.innerHTML = `<div class="empty-state">No tournament bracket active in current telemetry feed.</div>`;
+        return;
+      }
+
+      const playerMap = buildPlayerLookup(appState.players);
+      const champion = resolveTournamentChampion(t);
+      const title = t.name || t.title || "1V1 ELIMINATION TOURNAMENT";
+      const seedingLabel = t.seeding ? `SEEDING: ${String(t.seeding).toUpperCase()}` : "SINGLE ELIMINATION";
+
+      let html = `
+        <div class="bracket-header">
+          <div>
+            <div class="brand-eyebrow">TOURNAMENT TELEMETRY // READ-ONLY</div>
+            <div class="bracket-title">${escapeHtml(title)}</div>
+          </div>
+          <div class="header-meta">
+            <span class="status-pill"><strong>${escapeHtml(seedingLabel)}</strong></span>
+            <span class="status-pill">ROUNDS: <strong>${t.rounds.length}</strong></span>
+          </div>
+        </div>
+        <div class="bracket-scroll">
+          <div class="bracket-grid">
+      `;
+
+      t.rounds.forEach((roundObj, rIdx) => {
+        const matches = Array.isArray(roundObj) ? roundObj : roundObj.matches || [];
+        const totalRounds = t.rounds.length;
+        let defaultRoundName = `ROUND ${rIdx + 1}`;
+        if (rIdx === totalRounds - 1) defaultRoundName = "GRAND FINALS";
+        else if (rIdx === totalRounds - 2 && totalRounds > 1) defaultRoundName = "SEMIFINALS";
+        else if (rIdx === totalRounds - 3 && totalRounds > 2) defaultRoundName = "QUARTERFINALS";
+
+        const roundTitle = (!Array.isArray(roundObj) && (roundObj.name || roundObj.title)) || defaultRoundName;
+
+        html += `
+          <div class="bracket-round">
+            <div class="round-title">${escapeHtml(roundTitle)}</div>
+            <div class="round-matches">
+        `;
+
+        matches.forEach((m, mIdx) => {
+          const { slot1, slot2, winnerIdx } = resolveMatchSlots(m, playerMap);
+          const isComplete = winnerIdx === 0 || winnerIdx === 1;
+          const matchLabel = m.label || `MATCH ${rIdx + 1}.${mIdx + 1}`;
+          const statusLabel = isComplete ? "COMPLETE" : (slot1.isBye || slot2.isBye) ? "AUTO-ADVANCE" : "PENDING";
+
+          const renderSlot = (slot, idx) => {
+            const isWin = winnerIdx === idx;
+            const isLose = isComplete && winnerIdx !== idx;
+            const cls = slot.isTbd ? "tbd" : isWin ? "winner" : isLose ? "loser" : "";
+            const seedHtml = slot.seed !== null && slot.seed !== undefined ? `<span class="b-seed">#${escapeHtml(slot.seed)}</span>` : "";
+            const badgeHtml = isWin ? `<span class="b-tag">WIN</span>` : slot.isBye ? `<span class="b-seed">BYE</span>` : "";
+
+            return `
+              <div class="b-slot ${cls}">
+                <span>${seedHtml}${escapeHtml(slot.name)}</span>
+                ${badgeHtml}
+              </div>
+            `;
+          };
+
+          html += `
+            <div class="b-match ${isComplete ? "completed" : ""}">
+              <div class="b-match-head">
+                <span>${escapeHtml(matchLabel)}</span>
+                <span>${escapeHtml(statusLabel)}</span>
+              </div>
+              ${renderSlot(slot1, 0)}
+              ${renderSlot(slot2, 1)}
+            </div>
+          `;
+        });
+
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+        </div>
+      `;
+
+      if (champion) {
+        html += `
+          <div class="champion-banner">
+            <div>
+              <div class="brand-eyebrow">TOURNAMENT APEX VICTOR</div>
+              <div class="bracket-title">${escapeHtml(champion)}</div>
+            </div>
+            <span class="tier-badge tier-mida">CHAMPION VERIFIED</span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
     }
 
     function renderAll() {
-      renderKPIs();
+      renderKpis();
       renderStandings();
       renderTelemetry();
       renderTournament();
     }
 
-    function renderKPIs() {
-      const sorted = [...leagueData.players].sort((a, b) => b.elo - a.elo || b.wins - a.wins);
-      document.getElementById('kpiRunners').textContent = sorted.length;
-      document.getElementById('kpiMatches').textContent = leagueData.matches.length;
-      document.getElementById('kpiKFactor').textContent = `K-${leagueData.kFactor}`;
-
-      if (sorted.length > 0) {
-        document.getElementById('kpiTopElo').textContent = Math.round(sorted[0].elo);
-        document.getElementById('kpiLeader').textContent = `Leader: ${sorted[0].name}`;
-      } else {
-        document.getElementById('kpiTopElo').textContent = '1200';
-        document.getElementById('kpiLeader').textContent = 'Awaiting deployment';
-      }
-    }
-
-    function renderStandings() {
-      const tbody = document.getElementById('standingsBody');
-      const query = document.getElementById('runnerSearch').value.trim().toLowerCase();
-
-      const sorted = [...leagueData.players].sort((a, b) => b.elo - a.elo || b.wins - a.wins);
-
-      const filtered = sorted
-        .map((p, i) => ({ ...p, globalRank: i + 1 }))
-        .filter(p => {
-          const tier = getTierInfo(p.elo);
-          const matchesTier = selectedTier === 'ALL' || tier.label === selectedTier;
-          const matchesQuery = !query || p.name.toLowerCase().includes(query);
-          return matchesTier && matchesQuery;
-        });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No runners match the current filter.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(p => {
-        const tier = getTierInfo(p.elo);
-        const totalGames = p.wins + p.losses;
-        const winRate = totalGames > 0 ? ((p.wins / totalGames) * 100).toFixed(1) + '%' : '0.0%';
-        const rankCls = p.globalRank === 1 ? 'rank-1' : p.globalRank === 2 ? 'rank-2' : p.globalRank === 3 ? 'rank-3' : '';
-
-        return `
-          <tr>
-            <td><span class="rank-num ${rankCls}">#${String(p.globalRank).padStart(2, '0')}</span></td>
-            <td><span class="runner-name">${escapeHtml(p.name)}</span></td>
-            <td><span class="tier-badge ${tier.cls}">${tier.label}</span></td>
-            <td><span class="elo-val">${Math.round(p.elo)}</span></td>
-            <td><span class="record-mono">${p.wins}W - ${p.losses}L</span></td>
-            <td><span class="record-mono">${winRate}</span></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderTelemetry() {
-      const container = document.getElementById('telemetryList');
-      const query = document.getElementById('telemetrySearch').value.trim().toLowerCase();
-
-      // Ensure newest engagements display at the top
-      let list = [...leagueData.matches];
-      if (list.length > 1) {
-        const firstTime = new Date(list[0].timestamp).getTime();
-        const lastTime = new Date(list[list.length - 1].timestamp).getTime();
-        if (!isNaN(firstTime) && !isNaN(lastTime) && firstTime < lastTime) {
-          list.reverse();
-        }
-      }
-
-      const filtered = list.filter(m => {
-        if (!query) return true;
-        return (
-          m.winnerName.toLowerCase().includes(query) ||
-          m.loserName.toLowerCase().includes(query) ||
-          m.mode.toLowerCase().includes(query)
-        );
-      });
-
-      document.getElementById('telemetryCount').textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="empty-state">No combat engagements match this filter.</div>';
-        return;
-      }
-
-      container.innerHTML = filtered.map(m => {
-        const winDeltaStr = m.winDelta !== null ? `+${m.winDelta}` : 'WIN';
-        const lossDeltaStr = m.lossDelta !== null ? `${m.lossDelta}` : 'LOSS';
-        const winAfterStr = m.winnerAfter !== null ? ` (${m.winnerAfter})` : '';
-        const lossAfterStr = m.loserAfter !== null ? ` (${m.loserAfter})` : '';
-
-        return `
-          <div class="telemetry-row">
-            <div class="match-main">
-              <span class="tag-mode">${escapeHtml(m.mode)}</span>
-              <span class="tag-win">${escapeHtml(winDeltaStr)}</span>
-              <span class="runner-name">${escapeHtml(m.winnerName)}</span>
-              ${winAfterStr ? `<span class="elo-after">${escapeHtml(winAfterStr)}</span>` : ''}
-              <span class="vs-sep">def.</span>
-              <span class="tag-loss">${escapeHtml(lossDeltaStr)}</span>
-              <span class="runner-name" style="color:#CBD5E1">${escapeHtml(m.loserName)}</span>
-              ${lossAfterStr ? `<span class="elo-after">${escapeHtml(lossAfterStr)}</span>` : ''}
-            </div>
-            <div class="telemetry-meta">
-              <div class="delta-pill">${m.winDelta !== null ? `±${m.winDelta} ELO` : 'CONFIRMED'}</div>
-              <div class="match-time">${escapeHtml(formatTimestamp(m.timestamp))}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderTournament() {
-      const container = document.getElementById('tournamentContainer');
-      const tourney = leagueData.tournament;
-
-      if (!tourney || !Array.isArray(tourney.rounds) || tourney.rounds.length === 0) {
-        container.innerHTML = '<div class="empty-state">No active tournament bracket synced.</div>';
-        return;
-      }
-
-      const roundsHtml = tourney.rounds.map((round, rIdx) => {
-        const roundMatches = Array.isArray(round) ? round : (round.matches || []);
-        const roundLabel = round.name || (rIdx === tourney.rounds.length - 1 ? 'Final' : `Round ${rIdx + 1}`);
-
-        const cardsHtml = roundMatches.map(match => {
-          const p1 = match.p1 || match.player1 || { name: 'TBD' };
-          const p2 = match.p2 || match.player2 || { name: 'TBD' };
-          const p1Name = typeof p1 === 'string' ? p1 : (p1.name || 'TBD');
-          const p2Name = typeof p2 === 'string' ? p2 : (p2.name || 'TBD');
-          const winnerName = typeof match.winner === 'string'
-            ? match.winner
-            : (match.winner && match.winner.name ? match.winner.name : '');
-
-          const p1Win = winnerName && winnerName === p1Name;
-          const p2Win = winnerName && winnerName === p2Name;
-
-          return `
-            <div class="match-card">
-              <div class="match-slot ${p1Win ? 'winner' : ''}">
-                <span>${p1.seed ? `<span class="slot-seed">#${p1.seed}</span>` : ''}${escapeHtml(p1Name)}</span>
-                <span>${p1Win ? 'WIN' : ''}</span>
-              </div>
-              <div class="match-slot ${p2Win ? 'winner' : ''}">
-                <span>${p2.seed ? `<span class="slot-seed">#${p2.seed}</span>` : ''}${escapeHtml(p2Name)}</span>
-                <span>${p2Win ? 'WIN' : ''}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `
-          <div class="bracket-round">
-            <div class="round-title">${escapeHtml(roundLabel)}</div>
-            ${cardsHtml}
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = `<div class="bracket-wrap">${roundsHtml}</div>`;
-    }
-
-    async function loadRemoteData() {
-      const statusEl = document.getElementById('syncStatus');
-      const bannerEl = document.getElementById('noticeBanner');
-      try {
-        const response = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const json = await response.json();
-        leagueData = normalizeData(json);
-        const syncLabel = leagueData.exportedAt ? formatTimestamp(leagueData.exportedAt) : 'LIVE DATA.JSON';
-        statusEl.innerHTML = `SYNC: <strong>${escapeHtml(syncLabel)}</strong>`;
-        bannerEl.style.display = 'none';
-        renderAll();
-      } catch (err) {
-        statusEl.innerHTML = 'SYNC: <strong style="color:#FFB800">OFFLINE / AWAITING DATA.JSON</strong>';
-        bannerEl.style.display = 'block';
-        bannerEl.textContent = 'Could not auto-fetch ./data.json (ensure data.json is in the same GitHub folder, or click "Load data.json" above to preview a local export).';
-        renderAll();
-      }
-    }
-
     // Tab switching
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
       });
     });
 
     // Tier filters
-    document.querySelectorAll('.filter-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        selectedTier = chip.dataset.tier;
+    document.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedTier = pill.dataset.tier;
         renderStandings();
       });
     });
 
-    // Search inputs
-    document.getElementById('runnerSearch').addEventListener('input', renderStandings);
-    document.getElementById('telemetrySearch').addEventListener('input', renderTelemetry);
+    document.getElementById("runnerSearch").addEventListener("input", renderStandings);
+    document.getElementById("matchSearch").addEventListener("input", renderTelemetry);
 
-    // Manual JSON loader for local file testing
-    document.getElementById('loadFileBtn').addEventListener('click', () => {
-      document.getElementById('fileInput').click();
-    });
-
-    document.getElementById('fileInput').addEventListener('change', e => {
+    // Manual JSON file upload for local preview
+    document.getElementById("jsonFileInput").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = evt => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          leagueData = normalizeData(parsed);
-          document.getElementById('syncStatus').innerHTML = `SYNC: <strong>${escapeHtml(file.name)}</strong>`;
-          document.getElementById('noticeBanner').style.display = 'none';
+          const parsed = JSON.parse(evt.target.result);
+          normalizeData(parsed);
+          document.getElementById("syncStatus").innerHTML = `SOURCE: <strong>${escapeHtml(file.name.toUpperCase())}</strong>`;
           renderAll();
         } catch (err) {
-          alert('Invalid JSON file.');
+          alert("Invalid JSON file format.");
         }
       };
       reader.readAsText(file);
     });
 
-    loadRemoteData();
+    // Fetch data.json from same directory
+    async function loadTelemetry() {
+      try {
+        const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        normalizeData(json);
+        document.getElementById("syncStatus").innerHTML = `SOURCE: <strong>DATA.JSON (LIVE)</strong>`;
+      } catch (err) {
+        document.getElementById("syncStatus").innerHTML = `SOURCE: <strong>AWAITING DATA.JSON</strong>`;
+      }
+      renderAll();
+    }
+
+    loadTelemetry();
   </script>
 </body>
 </html>
